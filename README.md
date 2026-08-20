@@ -6,9 +6,9 @@ knowledge references.
 
 ## Status
 
-The repository is currently in Stage 1: public foundation contracts and
-safe-core validation. Runtime management and DSH UI integration are not
-implemented yet.
+The repository is currently in Stage 2: public foundation contracts and a
+source-only local Runtime Manager MVP. DSH Bundle and Client UI integration
+are not implemented yet.
 Lifecycle terms such as start, stop, unload, reload, disable, and recovery are
 future acceptance criteria in the roadmap at this stage, not shipped runtime
 features.
@@ -51,6 +51,7 @@ examples use placeholders and synthetic identifiers.
 - [Contribution guide](CONTRIBUTING.md)
 - [Review protocol](docs/review-protocol.md)
 - [Stage 1 foundation contract](docs/roadmap/stage-1-foundation-contract.md)
+- [Stage 2 Runtime Manager](docs/roadmap/stage-2-runtime-manager.md)
 - [Long-term roadmap](docs/dsh-control-plane-roadmap.md)
 
 ## DSH integration direction
@@ -62,10 +63,9 @@ will be locked after the target DSH release is selected and verified.
 
 ## Development status
 
-The Stage 1 contract package is source-only and is not a Runtime Manager or an
-installable DSH Bundle. Do not install this directory into a production
-Profile. Runtime Manager implementation begins in Stage 2; Bundle and Client
-integration begins in Stage 3.
+The Stage 1 contracts and Stage 2 Runtime Manager are source-only. This
+repository is not yet an installable DSH Bundle. Do not install this directory
+into a production Profile. Bundle and Client integration begins in Stage 3.
 
 ## License
 

@@ -1,18 +1,20 @@
 # Copy to the ignored agentworkos.local.toml and replace placeholders locally.
 # Do not commit the copied file or real values.
 
+[control_plane]
+state_root = "${LOCAL_DSH_CONTROL_PLANE_STATE}"
+
 [runtimes.official-dsh]
-command = "dsh"
-profile = "web"
-home = "${LOCAL_DSH_HOME}"
+adapter = "official-dsh"
+executable = "${DSH_EXECUTABLE}"
+profile_name = "web"
 
 [runtimes.zhitro-dsh]
-command = "dsh"
-profile = "web"
-home = "${LOCAL_DSH_HOME}"
+adapter = "zhitro-dsh"
+executable = "${DSH_EXECUTABLE}"
+profile_name = "web"
 
 [runtimes.harvis-dev-dsh]
-command = "dsh"
-profile = "web"
-home = "${LOCAL_DSH_HOME}"
-
+adapter = "harvis-dev-dsh"
+executable = "${DSH_EXECUTABLE}"
+profile_name = "web"

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the source-only Stage 2 Runtime Manager MVP with allowlisted DSH
+  adapters, isolated homes, bounded stop recovery, and lifecycle tests.
 - Added Stage 1 runtime-neutral contracts, public JSON Schemas, synthetic
   fixtures, JSON-safe serialization, and contract tests.
 - Added the public project charter, architecture, security policy, contribution

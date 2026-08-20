@@ -22,7 +22,8 @@
   "scripts": {
     "check": "node scripts/check-public-safe-core.mjs && npm test",
     "check:public": "node scripts/check-public-safe-core.mjs",
-    "test": "node --test tests/contracts.test.mjs",
-    "test:contracts": "node --test tests/contracts.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:contracts": "node --test tests/contracts.test.mjs",
+    "test:runtime": "node --test tests/runtime-manager.test.mjs"
   }
 }
