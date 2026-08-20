@@ -1,0 +1,14 @@
+.git/
+.reviews/
+.worktrees/
+artifacts/
+dist/
+node_modules/
+.dsh/
+.env
+.env.*
+agentworkos.local.toml
+agentworkos.local.*.toml
+*.log
+*.tgz
+
