@@ -55,7 +55,7 @@ Runtime 管理必须通过显式 allowlisted Adapter。UI 不得执行任意 she
 
 交付：README、VISION、ARCHITECTURE、SECURITY、CONTRIBUTING、LICENSE、CHANGELOG、公开配置示例、`.gitignore` 和本路线图。
 
-验收：新贡献者只阅读公开文档即可理解项目目标、非目标、数据边界和当前状态；仓库不依赖本机私有路径；后续实现位置和发布边界明确。
+验收：新贡献者只阅读公开文档即可理解项目目标、非目标、数据边界和当前状态；仓库不依赖本机私有路径；后续实现位置和发布边界明确。阶段 0 不实现 Runtime 生命周期、Slot、Host Service 或 Client UI；这些名称在本文中只是后续阶段的验收标准。
 
 ## 阶段 1：基础契约
 

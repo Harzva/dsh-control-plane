@@ -8,6 +8,9 @@ knowledge references.
 
 The repository is currently in Stage 0: public project charter and safe-core
 boundary. Runtime management and DSH UI integration are not implemented yet.
+Lifecycle terms such as start, stop, unload, reload, disable, and recovery are
+future acceptance criteria in the roadmap at this stage, not shipped runtime
+features.
 
 ## Why this exists
 

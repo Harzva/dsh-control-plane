@@ -1,7 +1,8 @@
-# Public example only. This file contains no machine-specific path.
+# Synthetic public fixture only; it is not generated from a real machine and
+# is not an installable production configuration. This file contains no
+# machine-specific path.
 id = "zhitro-dsh"
 kind = "zhitro"
 profile = "web"
 home = "${LOCAL_DSH_HOME}"
 enabled = true
-

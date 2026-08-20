@@ -30,6 +30,10 @@ Credentials may be supplied through the approved local DSH credential service
 or an explicitly approved process environment. Values must never be written to
 the repository, Review Pack, shell transcript, test fixture, or final report.
 
+The exact `agentworkos.local.toml` filename and the
+`agentworkos.local.*.toml` pattern must be present in `.gitignore`. Verify both
+with `git check-ignore` and verify that neither appears in `npm pack --dry-run`.
+
 ## Review questions
 
 Ask DeepSeek Pro to classify findings as `pass`, `needs-change`, or
@@ -59,4 +63,3 @@ The final sanitized record must state:
 - unresolved risks;
 - whether the stage passed its exit criteria;
 - whether any commit, push, Release, or PR occurred.
-

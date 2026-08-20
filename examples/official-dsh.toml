@@ -1,7 +1,8 @@
-# Public example only. Replace placeholders in ignored agentworkos.local.toml.
+# Synthetic public fixture only; it is not generated from a real machine and
+# is not an installable production configuration. Replace placeholders only in
+# the ignored agentworkos.local.toml.
 id = "official-dsh"
 kind = "official"
 profile = "web"
 home = "${LOCAL_DSH_HOME}"
 enabled = true
-
