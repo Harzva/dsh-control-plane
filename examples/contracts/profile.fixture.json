@@ -1,0 +1,12 @@
+{
+  "kind": "profile",
+  "schemaVersion": "1.0",
+  "id": "profile.fixture.web",
+  "label": "Web Profile fixture",
+  "runtimeId": "runtime.fixture.official",
+  "mode": "web",
+  "status": "registered",
+  "profileRef": "fixture://profile/web",
+  "presetIds": ["preset.fixture.developer"],
+  "capabilities": ["host", "client"]
+}

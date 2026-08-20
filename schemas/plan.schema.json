@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/plan.schema.json",
+  "$defs": {
+    "planItem": {
+      "type": "object",
+      "required": ["id", "title", "status"],
+      "properties": {
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "title": { "$ref": "./common.schema.json#/$defs/label" },
+        "status": { "enum": ["todo", "in-progress", "blocked", "done", "skipped"] },
+        "dependsOn": { "$ref": "./common.schema.json#/$defs/idArray" }
+      },
+      "additionalProperties": true
+    },
+    "plan": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "title", "status", "items"],
+      "properties": {
+        "kind": { "const": "plan" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "title": { "$ref": "./common.schema.json#/$defs/label" },
+        "status": { "enum": ["draft", "active", "blocked", "completed", "archived"] },
+        "items": { "type": "array", "maxItems": 128, "items": { "$ref": "#/$defs/planItem" } },
+        "sessionIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "knowledgeReferenceIds": { "$ref": "./common.schema.json#/$defs/idArray" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$ref": "#/$defs/plan"
+}

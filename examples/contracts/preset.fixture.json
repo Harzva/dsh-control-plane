@@ -1,0 +1,12 @@
+{
+  "kind": "preset",
+  "schemaVersion": "1.0",
+  "id": "preset.fixture.developer",
+  "label": "Developer fixture preset",
+  "scope": "profile",
+  "profileId": "profile.fixture.web",
+  "permissionMode": "read-only",
+  "modelRef": "deepseek-v4-pro",
+  "promptRef": "fixture://prompt/developer",
+  "toolIds": ["tool.fixture.plan"]
+}

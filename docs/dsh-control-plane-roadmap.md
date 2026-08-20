@@ -109,4 +109,8 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 
 ## 当前状态
 
-当前唯一执行阶段是阶段 0。阶段 1 及之后均为计划，不得在没有阶段 0 验收证据时提前实现。
+阶段 0 已完成并有本地提交和 DeepSeek Pro 审核记录。当前唯一执行阶段
+是阶段 1；其实现规范位于
+[`docs/roadmap/stage-1-foundation-contract.md`](roadmap/stage-1-foundation-contract.md)。
+阶段 2 及之后仍为计划，不得跨阶段实现 Runtime Manager、DSH Bundle 或
+Client UI。

@@ -1,0 +1,22 @@
+{
+  "kind": "plan",
+  "schemaVersion": "1.0",
+  "id": "plan.fixture.interview",
+  "title": "Interview learning fixture plan",
+  "status": "active",
+  "items": [
+    {
+      "id": "item.fixture.scope",
+      "title": "Define the practice scope",
+      "status": "done"
+    },
+    {
+      "id": "item.fixture.review",
+      "title": "Review the practice result",
+      "status": "todo",
+      "dependsOn": ["item.fixture.scope"]
+    }
+  ],
+  "sessionIds": ["session.fixture.demo"],
+  "knowledgeReferenceIds": ["knowledge.fixture.guide"]
+}

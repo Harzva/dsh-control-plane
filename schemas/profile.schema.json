@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/profile.schema.json",
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "label", "runtimeId", "mode", "status"],
+      "properties": {
+        "kind": { "const": "profile" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "label": { "$ref": "./common.schema.json#/$defs/label" },
+        "runtimeId": { "$ref": "./common.schema.json#/$defs/id" },
+        "mode": { "enum": ["headless", "tui", "web", "desktop", "custom"] },
+        "status": { "enum": ["registered", "ready", "disabled", "error"] },
+        "profileRef": { "$ref": "./common.schema.json#/$defs/opaqueReference" },
+        "presetIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "capabilities": { "$ref": "./common.schema.json#/$defs/stringArray" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$ref": "#/$defs/profile"
+}

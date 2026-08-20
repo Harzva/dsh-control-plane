@@ -20,7 +20,9 @@
     "control-plane"
   ],
   "scripts": {
-    "check": "node scripts/check-public-safe-core.mjs",
-    "check:public": "node scripts/check-public-safe-core.mjs"
+    "check": "node scripts/check-public-safe-core.mjs && npm test",
+    "check:public": "node scripts/check-public-safe-core.mjs",
+    "test": "node --test tests/contracts.test.mjs",
+    "test:contracts": "node --test tests/contracts.test.mjs"
   }
 }

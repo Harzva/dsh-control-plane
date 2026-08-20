@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Stage 1 runtime-neutral contracts, public JSON Schemas, synthetic
+  fixtures, JSON-safe serialization, and contract tests.
 - Added the public project charter, architecture, security policy, contribution
   rules, and staged roadmap.
 - Added synthetic Runtime configuration examples.

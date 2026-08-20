@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/session.schema.json",
+  "$defs": {
+    "session": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "title", "runtimeId", "profileId", "presetId", "status", "createdAt", "updatedAt"],
+      "properties": {
+        "kind": { "const": "session" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "title": { "$ref": "./common.schema.json#/$defs/label" },
+        "runtimeId": { "$ref": "./common.schema.json#/$defs/id" },
+        "profileId": { "$ref": "./common.schema.json#/$defs/id" },
+        "presetId": { "$ref": "./common.schema.json#/$defs/id" },
+        "status": { "enum": ["created", "running", "paused", "stopped", "failed", "archived"] },
+        "createdAt": { "$ref": "./common.schema.json#/$defs/timestamp" },
+        "updatedAt": { "$ref": "./common.schema.json#/$defs/timestamp" },
+        "planIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "knowledgeReferenceIds": { "$ref": "./common.schema.json#/$defs/idArray" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$ref": "#/$defs/session"
+}

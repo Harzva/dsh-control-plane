@@ -1,0 +1,12 @@
+{
+  "kind": "runtime",
+  "schemaVersion": "1.0",
+  "id": "runtime.fixture.official",
+  "label": "Official DSH fixture",
+  "adapterId": "official-dsh",
+  "status": "registered",
+  "dshVersion": "0.1.0-rc.8",
+  "locationRef": "fixture://runtime/official",
+  "profileIds": ["profile.fixture.web"],
+  "capabilities": ["inspect", "start", "stop", "health"]
+}

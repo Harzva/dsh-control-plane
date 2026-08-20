@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/runtime.schema.json",
+  "$defs": {
+    "runtime": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "label", "adapterId", "status"],
+      "properties": {
+        "kind": { "const": "runtime" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "label": { "$ref": "./common.schema.json#/$defs/label" },
+        "adapterId": { "$ref": "./common.schema.json#/$defs/id" },
+        "status": { "enum": ["registered", "ready", "starting", "running", "stopping", "stopped", "degraded", "error", "disabled"] },
+        "dshVersion": { "$ref": "./common.schema.json#/$defs/dshVersion" },
+        "locationRef": { "$ref": "./common.schema.json#/$defs/opaqueReference" },
+        "profileIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "capabilities": { "$ref": "./common.schema.json#/$defs/stringArray" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$ref": "#/$defs/runtime"
+}

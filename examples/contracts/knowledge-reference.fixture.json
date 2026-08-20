@@ -1,0 +1,10 @@
+{
+  "kind": "knowledge-reference",
+  "schemaVersion": "1.0",
+  "id": "knowledge.fixture.guide",
+  "title": "Public fixture guide",
+  "provider": "repository",
+  "visibility": "public",
+  "ref": "fixture://knowledge/guide",
+  "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+}

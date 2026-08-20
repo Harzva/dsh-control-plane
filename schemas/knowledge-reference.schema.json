@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/knowledge-reference.schema.json",
+  "$defs": {
+    "knowledgeReference": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "title", "provider", "visibility", "ref"],
+      "properties": {
+        "kind": { "const": "knowledge-reference" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "title": { "$ref": "./common.schema.json#/$defs/label" },
+        "provider": { "enum": ["manual", "file", "repository", "url", "plugin"] },
+        "visibility": { "enum": ["public", "private", "unknown"] },
+        "ref": { "$ref": "./common.schema.json#/$defs/opaqueReference" },
+        "contentHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$ref": "#/$defs/knowledgeReference"
+}

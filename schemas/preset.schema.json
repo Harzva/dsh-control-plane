@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/preset.schema.json",
+  "$defs": {
+    "preset": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "label", "scope", "permissionMode"],
+      "properties": {
+        "kind": { "const": "preset" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "label": { "$ref": "./common.schema.json#/$defs/label" },
+        "scope": { "enum": ["runtime", "profile", "session"] },
+        "profileId": { "$ref": "./common.schema.json#/$defs/id" },
+        "permissionMode": { "enum": ["read-only", "workspace-write", "unspecified"] },
+        "modelRef": { "$ref": "./common.schema.json#/$defs/id" },
+        "promptRef": { "$ref": "./common.schema.json#/$defs/opaqueReference" },
+        "toolIds": { "$ref": "./common.schema.json#/$defs/idArray" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$ref": "#/$defs/preset"
+}

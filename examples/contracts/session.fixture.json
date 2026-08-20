@@ -1,0 +1,14 @@
+{
+  "kind": "session",
+  "schemaVersion": "1.0",
+  "id": "session.fixture.demo",
+  "title": "Contract demo session",
+  "runtimeId": "runtime.fixture.official",
+  "profileId": "profile.fixture.web",
+  "presetId": "preset.fixture.developer",
+  "status": "created",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "planIds": ["plan.fixture.interview"],
+  "knowledgeReferenceIds": ["knowledge.fixture.guide"]
+}
