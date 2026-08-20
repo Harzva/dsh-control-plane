@@ -45,6 +45,7 @@ examples use placeholders and synthetic identifiers.
 - [Architecture](ARCHITECTURE.md)
 - [Security policy](SECURITY.md)
 - [Contribution guide](CONTRIBUTING.md)
+- [Review protocol](docs/review-protocol.md)
 - [Long-term roadmap](docs/dsh-control-plane-roadmap.md)
 
 ## DSH integration direction
@@ -63,4 +64,3 @@ after the Stage 0 exit criteria in the roadmap are complete.
 ## License
 
 MIT. See [LICENSE](LICENSE).
-

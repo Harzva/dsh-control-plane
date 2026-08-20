@@ -89,7 +89,7 @@ Runtime 管理必须通过显式 allowlisted Adapter。UI 不得执行任意 she
 
 ## 阶段 6：安全、测试和 DeepSeek Pro 审核
 
-每个阶段生成脱敏 Review Pack，使用隔离本地 DSH DeepSeek Pro 审核架构、Cordis/DSH 契约、隐私、测试和文档声明。DSH Pro 是审查者，不是发布授权者。
+每个阶段生成脱敏 Review Pack，按 [`docs/review-protocol.md`](review-protocol.md) 使用隔离本地 DSH DeepSeek Pro 审核架构、Cordis/DSH 契约、隐私、测试和文档声明。DSH Pro 是审查者，不是发布授权者。
 
 验收：静态安全扫描、单元/契约测试、Bundle 构建、隔离 Profile 冷启动、UI/控制台、卸载重载和禁用恢复检查通过。
 
@@ -110,4 +110,3 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 ## 当前状态
 
 当前唯一执行阶段是阶段 0。阶段 1 及之后均为计划，不得在没有阶段 0 验收证据时提前实现。
-
