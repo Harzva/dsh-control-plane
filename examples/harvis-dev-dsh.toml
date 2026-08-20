@@ -1,0 +1,7 @@
+# Public example only. This file contains no credential or local path.
+id = "harvis-dev-dsh"
+kind = "harvis-dev"
+profile = "web"
+home = "${LOCAL_DSH_HOME}"
+enabled = true
+

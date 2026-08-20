@@ -1,0 +1,94 @@
+# Architecture
+
+## Layers
+
+```text
+Control Plane Core
+  ├─ Runtime Registry
+  ├─ Profile / Preset Registry
+  ├─ Session Bridge
+  ├─ Plan / Knowledge References
+  └─ Health and lifecycle state
+          │
+Runtime Adapter Layer
+  ├─ Official DSH adapter
+  ├─ Customized DSH adapter
+  ├─ Development DSH adapter
+  └─ Explicit custom adapters
+          │
+DSH Runtime
+  ├─ Profile
+  ├─ Preset
+  └─ Session
+```
+
+## Ownership
+
+### Control plane core
+
+Owns runtime-neutral identifiers, adapter registration, lifecycle state,
+health summaries, and references to plans, artifacts, and knowledge. It must
+not own credentials, raw transcripts, or arbitrary process execution.
+
+### Runtime adapter
+
+Owns the mapping from a public `RuntimeNode` to one local DSH installation.
+Each adapter exposes an allowlisted `inspect`, `start`, `stop`, and `health`
+operation. The adapter receives validated configuration; it does not accept an
+unbounded command string from the UI.
+
+### DSH Host integration
+
+Owns the process-side Service and the narrow RPC needed by the Client. It may
+read DSH-supported registries and expose scalar summaries. Provider placement
+must follow the target DSH's Host composition rules.
+
+### DSH Client integration
+
+Owns browser presentation, Slot registration, local presentation state, and
+theme-scoped styles. It uses additive Slots and independent failure boundaries.
+It must not replace the DSH root, conversation, or sidebar tree unless a later
+ADR explicitly proves that replacement is required.
+
+## Package contract target
+
+The current local DSH `0.1.0-rc.8` inspection shows the following public plugin
+shape in existing bundles:
+
+```json
+{
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["<verified-dsh-client-package>"]
+    }
+  }
+}
+```
+
+This is a version-qualified observation, not a promise that all future DSH
+versions accept the same fields. The implementation stage must re-check the
+installed package contracts and lock the supported version matrix before
+writing the package manifest.
+
+## Cross-boundary data
+
+Host-to-Client messages are JSON-safe and minimal. They may contain identifiers,
+labels, statuses, capabilities, timestamps, and error codes. They must not
+contain live Cordis Contexts, Services, React elements, functions, class
+instances, credentials, raw logs, or complete Session data.
+
+## Lifecycle
+
+Every optional registration is owned by its Cordis fiber or explicit lifecycle
+controller. The acceptance surface includes activation, absent optional
+dependency, Slot collision, render failure, stop, unload, reload, disable, and
+recovery.
+

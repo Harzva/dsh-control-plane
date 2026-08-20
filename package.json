@@ -1,0 +1,26 @@
+{
+  "name": "dsh-control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first developer control plane for multiple DeepSeek Harness runtimes.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Harzva/dsh-control-plane.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "developer-tools",
+    "agent-runtime",
+    "control-plane"
+  ],
+  "scripts": {
+    "check": "node scripts/check-public-safe-core.mjs",
+    "check:public": "node scripts/check-public-safe-core.mjs"
+  }
+}

@@ -1,0 +1,7 @@
+# Public example only. Replace placeholders in ignored agentworkos.local.toml.
+id = "official-dsh"
+kind = "official"
+profile = "web"
+home = "${LOCAL_DSH_HOME}"
+enabled = true
+

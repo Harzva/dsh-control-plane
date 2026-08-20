@@ -1,0 +1,7 @@
+# Public example only. This file contains no machine-specific path.
+id = "zhitro-dsh"
+kind = "zhitro"
+profile = "web"
+home = "${LOCAL_DSH_HOME}"
+enabled = true
+
