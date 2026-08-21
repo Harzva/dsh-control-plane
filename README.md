@@ -6,7 +6,7 @@ knowledge references.
 
 ## Status
 
-The repository has completed Stage 7 locally with a Release Candidate:
+The repository has completed the local Release Candidate portion of Stage 7:
 public contracts, an allowlisted Runtime Manager MVP, one installable DSH Bundle,
 a reference-only Plan/Artifact/Knowledge bridge, and replaceable Scenario
 Adapters. GitHub publication, Release creation, and `awesome-dsh-plugin`
@@ -78,7 +78,8 @@ The Web contribution uses additive Settings Slots and local failure boundaries.
 The Stage 1 contracts, Stage 2 Runtime Manager, Stage 4 reference bridge, and
 Stage 5 scenario adapters remain usable as source modules. Stage 3–5 are
 included in the public Bundle. Stage 6 security and review work and the Stage 7
-local candidate gates are complete. Build and inspect the candidate with:
+local candidate gates are complete; the public Tag/Release and repository-state
+checks remain pending authorization. Build and inspect the candidate with:
 
 ```sh
 npm run build:dsh

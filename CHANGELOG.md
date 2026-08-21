@@ -4,8 +4,9 @@
 
 - Added Stage 7 local Release Candidate gates: locked CI, fresh DSH tarball
   packaging, public manifest/file-list verification, and disposable offline
-  DSH Profile installation checks. No GitHub push, Tag, Release, or awesome
-  submission has occurred.
+  DSH Profile installation checks. The local candidate is ready; the overall
+  Stage 7 public Tag/Release gate remains pending. No GitHub push, Tag, Release,
+  or awesome submission has occurred.
 - Added Stage 6 public-safe hardening: Git history scanning, symlink and local
   config filename checks, read-only DSH Profile smoke validation, Runtime
   Adapter invocation secrecy, isolated recovery evidence, and DeepSeek Pro

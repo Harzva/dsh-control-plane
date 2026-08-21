@@ -126,5 +126,6 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 [`docs/roadmap/stage-6-security-review.md`](roadmap/stage-6-security-review.md)。
 Stage 6 已完成；阶段 7 的实现规范位于
 [`docs/roadmap/stage-7-release-candidate.md`](roadmap/stage-7-release-candidate.md)。
-阶段 7 的本地 Release Candidate 工作已完成；GitHub 发布、Tag、Release 和
-awesome 收录仍未完成，且必须得到单独明确授权。
+阶段 7 的本地 Release Candidate 工作已完成；但总体阶段 7 仍未闭合，因为
+Tag、Release tarball 与公开仓库状态尚未完成且必须得到单独明确授权。阶段 8
+awesome 收录仍仅为计划，不得提前执行。

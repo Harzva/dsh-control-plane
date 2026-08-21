@@ -83,7 +83,9 @@ local gates. A model PASS is not a publication authorization.
 
 ## Status
 
-Stage 7 is complete locally: the exit criteria, local runtime evidence,
-sanitized DeepSeek Pro result, and parent diff review are recorded. The next
-stage is the separately authorized public publication and awesome-list process;
-it must not be inferred from this local candidate.
+The local Release Candidate portion is complete: local runtime evidence,
+sanitized DeepSeek Pro result, and parent diff review are recorded. The overall
+Stage 7 exit gate remains open because the version Tag, public Release tarball,
+and public repository-state consistency cannot be verified before authorized
+publication. Stage 8 is only planned and must not be inferred from this local
+candidate.

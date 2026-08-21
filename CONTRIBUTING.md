@@ -2,10 +2,12 @@
 
 ## Current stage
 
-The project has completed Stage 7 locally. Contributions must target the next
-unique stage in `docs/dsh-control-plane-roadmap.md` and include its acceptance
-criteria. Public publication, a Release, a Tag, and an awesome listing remain
-separate actions requiring explicit authorization.
+The local Release Candidate portion of Stage 7 is complete, but the overall
+Stage 7 exit gate is not closed until its authorized public Tag/Release checks
+are completed. Contributions must target the current unique stage in
+`docs/dsh-control-plane-roadmap.md` and include its acceptance criteria.
+Public publication and an awesome listing remain separate actions requiring
+explicit authorization.
 
 ## Before changing files
 
