@@ -152,4 +152,6 @@ Stage 6 已完成；阶段 7 的实现规范位于
 当前已创建 Draft PR，但 submission gate 等待仓库满 1 天后重跑，awesome 收录仍不可
 提前宣称。阶段 9 的实现规范位于
 [`docs/roadmap/stage-9-plugin-registry.md`](roadmap/stage-9-plugin-registry.md)，
-仅为计划，尚未创建独立 registry 仓库。
+第一阶段最小 registry skeleton 已创建并发布到
+[`Harzva/dsh-plugin-registry`](https://github.com/Harzva/dsh-plugin-registry)；
+扩展多插件治理、发布审核和可选 Store UI 仍是后续计划。

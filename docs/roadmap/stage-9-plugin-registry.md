@@ -63,5 +63,7 @@ references, not a secret-bearing install service.
 - `dsh-control-plane` consumes metadata read-only and does not copy private
   runtime state.
 
-Status: planned only. No `Harzva/dsh-plugin-registry` repository has been
-created yet.
+Status: the first public registry skeleton is delivered at
+`https://github.com/Harzva/dsh-plugin-registry` with one verified first-party
+record. Multi-plugin governance, publisher workflows, and the optional Store UI
+remain planned.
