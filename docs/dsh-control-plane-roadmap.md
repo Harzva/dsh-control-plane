@@ -124,4 +124,7 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 [`docs/roadmap/stage-5-scenario-adapters.md`](roadmap/stage-5-scenario-adapters.md)。
 阶段 5 已完成。阶段 6 的实现规范位于
 [`docs/roadmap/stage-6-security-review.md`](roadmap/stage-6-security-review.md)。
-Stage 6 已完成；阶段 7 的 Release Candidate 工作以及 awesome 收录仍未完成。
+Stage 6 已完成；阶段 7 的实现规范位于
+[`docs/roadmap/stage-7-release-candidate.md`](roadmap/stage-7-release-candidate.md)。
+阶段 7 的本地 Release Candidate 工作已完成；GitHub 发布、Tag、Release 和
+awesome 收录仍未完成，且必须得到单独明确授权。
