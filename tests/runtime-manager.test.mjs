@@ -78,10 +78,11 @@ test('allowlisted adapters generate fixed direct-spawn invocations', async () =>
     profileName: 'fixture',
     isolatedHome: join(stateRoot, 'isolated-home'),
   })
-  assert.equal(invocation.executable, executable)
   assert.deepEqual(invocation.args, ['--profile', 'fixture'])
   assert.equal(invocation.shell, false)
-  assert.equal(invocation.env.DSH_HOME, join(stateRoot, 'isolated-home'))
+  assert.equal(Object.hasOwn(invocation, 'executable'), false)
+  assert.equal(Object.hasOwn(invocation, 'cwd'), false)
+  assert.equal(Object.hasOwn(invocation, 'env'), false)
   assert.equal(Object.hasOwn(invocation, 'command'), false)
   assert.equal(Object.hasOwn(invocation, 'extraArgs'), false)
 })

@@ -38,8 +38,12 @@ Before each public milestone:
    privacy, tests, and public documentation claims.
 7. Have a maintainer review the evidence before publishing.
 
+The repeatable local commands are `npm run check:security` for the working tree
+and Git history, plus `scripts/smoke-dsh-profile.mjs` for a read-only isolated
+Profile composition check. The smoke command receives machine paths only from
+the caller's ignored local environment and never writes them to the repository.
+
 ## Reporting a concern
 
 Do not open a public issue with credentials, private logs, or raw diagnostics.
 Describe the affected public file and a sanitized reproduction instead.
-

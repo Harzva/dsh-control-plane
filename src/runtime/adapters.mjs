@@ -48,12 +48,30 @@ export function sanitizeRuntimeText(value) {
     .slice(0, 240)
 }
 
-function makeInvocation(adapterId, executable, cwd, action, profileName, isolatedHome) {
+function validateInvocationInputs(action, profileName, isolatedHome) {
+  if (!['inspect', 'start'].includes(action)) throw new Error(`unsupported adapter action: ${action}`)
   assertProfileName(profileName)
   assertIsolatedHome(isolatedHome)
   const args = action === 'inspect'
     ? ['--profile', profileName, '--dump-config']
     : ['--profile', profileName]
+  return args
+}
+
+// The public adapter descriptor contains only the fixed argument shape. The
+// executable, cwd, and inherited environment stay inside the spawn path so a
+// caller cannot accidentally serialize machine configuration or credentials.
+function makeInvocation(adapterId, action, profileName, isolatedHome) {
+  const args = validateInvocationInputs(action, profileName, isolatedHome)
+  return Object.freeze({
+    adapterId,
+    args: Object.freeze(args),
+    shell: false,
+  })
+}
+
+function makeSpawnInvocation(adapterId, executable, cwd, action, profileName, isolatedHome) {
+  const args = validateInvocationInputs(action, profileName, isolatedHome)
   return Object.freeze({
     adapterId,
     executable,
@@ -135,11 +153,10 @@ function createAllowlistedAdapter(adapterId, { executable, cwd = process.cwd(), 
   const adapter = {
     id: adapterId,
     createInvocation(action, { profileName, isolatedHome }) {
-      if (action !== 'inspect' && action !== 'start') throw new Error(`unsupported adapter action: ${action}`)
-      return makeInvocation(adapterId, executable, cwd, action, profileName, isolatedHome)
+      return makeInvocation(adapterId, action, profileName, isolatedHome)
     },
     async inspect({ profileName, isolatedHome }) {
-      const invocation = adapter.createInvocation('inspect', { profileName, isolatedHome })
+      const invocation = makeSpawnInvocation(adapterId, executable, cwd, 'inspect', profileName, isolatedHome)
       let child
       try {
         child = spawnWithOptions(spawnImpl, invocation)
@@ -156,7 +173,7 @@ function createAllowlistedAdapter(adapterId, { executable, cwd = process.cwd(), 
       return resultFromClose(handle, 'profile inspection')
     },
     async start({ profileName, isolatedHome }) {
-      const invocation = adapter.createInvocation('start', { profileName, isolatedHome })
+      const invocation = makeSpawnInvocation(adapterId, executable, cwd, 'start', profileName, isolatedHome)
       let child
       try {
         child = spawnWithOptions(spawnImpl, invocation)

@@ -40,8 +40,10 @@
     "control-plane"
   ],
   "scripts": {
-    "check": "node scripts/check-public-safe-core.mjs && npm test",
+    "check": "npm run check:security && npm test",
     "check:public": "node scripts/check-public-safe-core.mjs",
+    "check:history": "node scripts/check-public-history.mjs",
+    "check:security": "npm run check:public && npm run check:history",
     "build:dsh": "node scripts/build-dsh-client-bundles.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:contracts": "node --test tests/contracts.test.mjs",

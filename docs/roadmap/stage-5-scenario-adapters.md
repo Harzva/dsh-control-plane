@@ -85,5 +85,5 @@ Host 增加只读 `scenarioCatalog()` 投影，Client 增加独立的 Scenario C
 
 Stage 5 已按本文件范围完成：契约、四个适配器、DSH Scenario Catalog、合成
 fixture、隔离 Web Profile 验证、禁用恢复验证和脱敏 DeepSeek Pro 审核均已记录。
-Stage 6 的安全专项、Stage 7 的发布和 Stage 8 的 awesome 收录仍不可在本阶段
-宣称完成。
+Stage 6 的安全专项、Stage 7 的发布和 Stage 8 的 awesome 收录均不属于 Stage 5
+范围；Stage 6 的独立完成状态以其专用规范和审核记录为准。

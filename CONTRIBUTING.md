@@ -2,10 +2,10 @@
 
 ## Current stage
 
-The project has completed Stage 4 locally. Contributions must target the next
+The project has completed Stage 6 locally. Contributions must target the next
 unique stage in `docs/dsh-control-plane-roadmap.md` and include its acceptance
-criteria; do not silently expand the scope into scenario adapters or release
-work.
+criteria; the current scope is Stage 7 Release Candidate readiness. Do not
+silently publish, create a Release, or submit an awesome listing.
 
 ## Before changing files
 

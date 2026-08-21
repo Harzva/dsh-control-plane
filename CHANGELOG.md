@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Stage 6 public-safe hardening: Git history scanning, symlink and local
+  config filename checks, read-only DSH Profile smoke validation, Runtime
+  Adapter invocation secrecy, isolated recovery evidence, and DeepSeek Pro
+  review. No Release or public submission has occurred.
 - Added Stage 5 Scenario Adapter contracts and replaceable Generic Project,
   Developer Workspace, BrandOS, and Interview Learning metadata adapters.
 - Added source commit/license provenance and a read-only DSH Scenario Catalog;

@@ -6,7 +6,7 @@ knowledge references.
 
 ## Status
 
-The repository has completed Stage 5 locally and is entering Stage 6:
+The repository has completed Stage 6 locally and is entering Stage 7:
 public contracts, an allowlisted Runtime Manager MVP, one installable DSH Bundle,
 a reference-only Plan/Artifact/Knowledge bridge, and replaceable Scenario
 Adapters. GitHub publication, Release creation, and `awesome-dsh-plugin`
@@ -61,6 +61,7 @@ examples use placeholders and synthetic identifiers.
 - [Stage 3 DSH Bundle and Client panels](docs/roadmap/stage-3-dsh-plugin.md)
 - [Stage 4 Plan / Knowledge Bridge](docs/roadmap/stage-4-plan-knowledge-bridge.md)
 - [Stage 5 Scenario Adapters](docs/roadmap/stage-5-scenario-adapters.md)
+- [Stage 6 Security and DeepSeek Pro Review](docs/roadmap/stage-6-security-review.md)
 - [Long-term roadmap](docs/dsh-control-plane-roadmap.md)
 
 ## DSH integration direction
@@ -75,13 +76,14 @@ The Web contribution uses additive Settings Slots and local failure boundaries.
 
 The Stage 1 contracts, Stage 2 Runtime Manager, Stage 4 reference bridge, and
 Stage 5 scenario adapters remain usable as source modules. Stage 3–5 are
-included in the public Bundle. Stage 6 security and release-readiness work is
-not complete. Build and inspect it with:
+included in the public Bundle. Stage 6 security and review work is complete;
+Stage 7 release-readiness is not complete. Build and inspect it with:
 
 ```sh
 npm run build:dsh
 npm test
 npm run check:public
+npm run check:history
 npm pack --dry-run
 ```
 

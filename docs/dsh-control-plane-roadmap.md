@@ -111,8 +111,8 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 
 ## 当前状态
 
-阶段 0、阶段 1、阶段 2、阶段 3、阶段 4 和阶段 5 已完成并有本地提交、隔离
-DSH 验证和 DeepSeek Pro 审核记录。当前唯一执行阶段是阶段 6；阶段 1 的实现规范位于
+阶段 0、阶段 1、阶段 2、阶段 3、阶段 4、阶段 5 和阶段 6 已完成并有本地提交、
+隔离 DSH 验证和 DeepSeek Pro 审核记录。当前唯一执行阶段是阶段 7；阶段 1 的实现规范位于
 [`docs/roadmap/stage-1-foundation-contract.md`](roadmap/stage-1-foundation-contract.md)。
 阶段 2 的实现规范位于
 [`docs/roadmap/stage-2-runtime-manager.md`](roadmap/stage-2-runtime-manager.md)。
@@ -122,5 +122,6 @@ DSH 验证和 DeepSeek Pro 审核记录。当前唯一执行阶段是阶段 6；
 [`docs/roadmap/stage-4-plan-knowledge-bridge.md`](roadmap/stage-4-plan-knowledge-bridge.md)。
 阶段 5 的实现规范位于
 [`docs/roadmap/stage-5-scenario-adapters.md`](roadmap/stage-5-scenario-adapters.md)。
-阶段 5 已完成；阶段 6 及之后仍为计划。Stage 6 的专项安全、测试和 DeepSeek Pro
-审核工作尚未开始，Release 或 awesome 收录也未完成。
+阶段 5 已完成。阶段 6 的实现规范位于
+[`docs/roadmap/stage-6-security-review.md`](roadmap/stage-6-security-review.md)。
+Stage 6 已完成；阶段 7 的 Release Candidate 工作以及 awesome 收录仍未完成。
