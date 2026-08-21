@@ -95,11 +95,11 @@ Runtime 管理必须通过显式 allowlisted Adapter。UI 不得执行任意 she
 
 验收：静态安全扫描、单元/契约测试、Bundle 构建、隔离 Profile 冷启动、UI/控制台、卸载重载和禁用恢复检查通过。
 
-## 阶段 7：GitHub Release Candidate
+## 阶段 7：GitHub Release Candidate 与公共发布
 
-完成公共 README、License、CI、安全扫描、Bundle 构建、离线 Profile 验证、tarball 检查和版本 Tag。发布阶段使用本地 `dsh-plugin-release` 技能及其 `pnpm check`、`pnpm run pack:dsh`、`pnpm run verify:dsh-offline` 门禁。
+完成公共 README、License、CI、安全扫描、Bundle 构建、离线 Profile 验证、tarball 检查、版本 Tag 和公开 Release。发布阶段使用本地 `dsh-plugin-release` 技能及其 `pnpm run check`、`pnpm run pack:dsh`、`pnpm run verify:dsh-offline` 门禁。
 
-验收：Git 历史、manifest、lockfile、Release tarball、本地 dry-run 和公开仓库状态一致；没有私有文件。
+验收：Git 历史、manifest、lockfile、Release tarball、本地 dry-run 和公开仓库状态一致；没有私有文件。当前公开版本为 [`v0.1.0`](https://github.com/Harzva/dsh-control-plane/releases/tag/v0.1.0)。
 
 ## 阶段 8：awesome-dsh-plugin 提交
 
@@ -111,7 +111,7 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 
 ## 当前状态
 
-阶段 0、阶段 1、阶段 2、阶段 3、阶段 4、阶段 5 和阶段 6 已完成并有本地提交、
+阶段 0、阶段 1、阶段 2、阶段 3、阶段 4、阶段 5、阶段 6 和阶段 7 已完成并有本地提交、
 隔离 DSH 验证和 DeepSeek Pro 审核记录。当前唯一执行阶段是阶段 7；阶段 1 的实现规范位于
 [`docs/roadmap/stage-1-foundation-contract.md`](roadmap/stage-1-foundation-contract.md)。
 阶段 2 的实现规范位于
@@ -126,6 +126,7 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 [`docs/roadmap/stage-6-security-review.md`](roadmap/stage-6-security-review.md)。
 Stage 6 已完成；阶段 7 的实现规范位于
 [`docs/roadmap/stage-7-release-candidate.md`](roadmap/stage-7-release-candidate.md)。
-阶段 7 的本地 Release Candidate 工作已完成；但总体阶段 7 仍未闭合，因为
-Tag、Release tarball 与公开仓库状态尚未完成且必须得到单独明确授权。阶段 8
-awesome 收录仍仅为计划，不得提前执行。
+阶段 7 的公共发布已完成：仓库、`main`、`v0.1.0` Tag 和 Release tarball
+均已核验。阶段 8 的实现规范位于
+[`docs/roadmap/stage-8-awesome-submission.md`](roadmap/stage-8-awesome-submission.md)；
+awesome 收录仍不可提前宣称，必须等待上游 PR 结果。

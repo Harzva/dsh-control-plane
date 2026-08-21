@@ -1,9 +1,9 @@
-# Stage 7: GitHub Release Candidate Readiness
+# Stage 7: GitHub Release Candidate and Public Release
 
-Stage 7 prepares a public release candidate locally. It does not publish the
-repository, create a GitHub Release or Tag, or submit an `awesome-dsh-plugin`
-PR. Those actions require a separate explicit authorization after the local
-candidate has passed review.
+Stage 7 prepares, verifies, and publishes a public release. The maintainer
+explicitly authorized the repository creation and publication actions after
+the local candidate passed review. The `awesome-dsh-plugin` submission remains
+the separate Stage 8 workflow.
 
 ## DSH contract baseline
 
@@ -79,14 +79,13 @@ local gates. A model PASS is not a publication authorization.
 - The sanitized DeepSeek Pro review is PASS or all findings are resolved and
   re-reviewed.
 - Local Git history and the final diff are reviewed and committed.
-- GitHub push, Tag, Release, and awesome submission remain explicitly
-  unperformed unless separately authorized.
+- The `awesome-dsh-plugin` submission remains outside Stage 7 and must not be
+  described as merged or accepted until the upstream project confirms it.
 
 ## Status
 
-The local Release Candidate portion is complete: local runtime evidence,
-sanitized DeepSeek Pro result, and parent diff review are recorded. The overall
-Stage 7 exit gate remains open because the version Tag, public Release tarball,
-and public repository-state consistency cannot be verified before authorized
-publication. Stage 8 is only planned and must not be inferred from this local
-candidate.
+Stage 7 is complete. Local runtime evidence, sanitized DeepSeek Pro result,
+parent diff review, the public repository, the `main` branch, the `v0.1.0` Tag,
+and the public Release tarball are recorded and verified. Stage 8 is the next
+execution stage and remains unmerged until the upstream `awesome-dsh-plugin`
+project accepts the submission.

@@ -3,7 +3,7 @@
 The single source of truth for the long-term plan is
 [`docs/dsh-control-plane-roadmap.md`](docs/dsh-control-plane-roadmap.md).
 
-The local Release Candidate portion of Stage 7 is complete. The overall Stage 7
-exit gate remains open until the authorized public Tag/Release and repository
-state checks are completed. Do not publish or submit an
-`awesome-dsh-plugin` PR without explicit authorization.
+Stage 7 is complete: the public repository, `v0.1.0` Tag, Release tarball, and
+repository-state checks are verified. Stage 8 is now the active stage for
+preparing the `awesome-dsh-plugin` submission; it must not be described as
+merged or accepted until the upstream project confirms it.

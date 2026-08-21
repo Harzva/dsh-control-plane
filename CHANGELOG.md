@@ -1,13 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-08-21
 
-- Added Stage 7 local Release Candidate gates: locked CI, fresh DSH tarball
+- Added the public Stage 7 release: [GitHub Release](https://github.com/Harzva/dsh-control-plane/releases/tag/v0.1.0), locked CI, fresh DSH tarball
   packaging, public manifest/file-list verification, and disposable offline
   DSH Profile installation checks, pinned pnpm installation policy, and
-  reproducible Bundle path normalization. The local candidate is ready; the
-  overall Stage 7 public Tag/Release gate remains pending. No GitHub push, Tag,
-  Release, or awesome submission has occurred.
+  reproducible Bundle path normalization. The `awesome-dsh-plugin` submission
+  remains a separate next-stage action and is not claimed as merged.
 - Increased the bounded Runtime Manager fixture wait to keep the concurrency
   regression stable under pnpm's full-suite process load without removing a
   finite timeout.
@@ -39,5 +38,3 @@
   rules, and staged roadmap.
 - Added synthetic Runtime configuration examples.
 - Added a repeatable public safe-core scan and explicit npm package exclusions.
-- GitHub publication, Release creation, and `awesome-dsh-plugin` submission
-  have not occurred.
