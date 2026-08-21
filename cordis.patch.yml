@@ -1,0 +1,5 @@
+# Public bundle layer for dsh-control-plane. The package is one installable
+# DSH Bundle; its optional panels keep local error boundaries and disposers.
+- insert:
+    - id: dsh-control-plane
+      name: dsh-control-plane

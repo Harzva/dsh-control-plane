@@ -1,0 +1,26 @@
+# Optional local-only Profile overlay. Keep machine-specific values in the
+# ignored agentworkos.local.toml or another ignored Profile patch.
+# These identifiers and summaries are synthetic public-safe examples.
+- id: dsh-control-plane
+  config:
+    runtimes:
+      - runtimeId: runtime.fixture.official
+        adapterId: official-dsh
+        profileId: profile.fixture.web
+        status: ready
+        summary: synthetic official runtime
+      - runtimeId: runtime.fixture.harvis
+        adapterId: harvis-dev-dsh
+        profileId: profile.fixture.dev
+        status: stopped
+        summary: synthetic development runtime
+    sessions:
+      - sessionId: session.fixture.review
+        runtimeId: runtime.fixture.official
+        status: idle
+        title: Synthetic review session
+    plans:
+      - planId: plan.fixture.stage-three
+        title: Stage 3 bundle validation
+        status: active
+        progress: 75

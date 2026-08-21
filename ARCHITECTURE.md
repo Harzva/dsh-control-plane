@@ -73,10 +73,15 @@ shape in existing bundles:
 }
 ```
 
+The Stage 3 package currently implements this shape as one installable
+`dsh-control-plane` package. It exports `./client` and `./typert`, and its
+`cordis.patch.yml` inserts one additive Loader row. The `packages/` tree is
+internal source composition for the checked-in browser bundle, not a set of
+required sibling packages at install time.
+
 This is a version-qualified observation, not a promise that all future DSH
-versions accept the same fields. The implementation stage must re-check the
-installed package contracts and lock the supported version matrix before
-writing the package manifest.
+versions accept the same fields. A future compatibility update must re-check
+the installed package contracts and extend the supported version matrix.
 
 ## Cross-boundary data
 
@@ -91,4 +96,3 @@ Every optional registration is owned by its Cordis fiber or explicit lifecycle
 controller. The acceptance surface includes activation, absent optional
 dependency, Slot collision, render failure, stop, unload, reload, disable, and
 recovery.
-

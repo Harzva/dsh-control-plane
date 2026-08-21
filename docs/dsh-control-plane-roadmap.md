@@ -71,7 +71,7 @@ Runtime 管理必须通过显式 allowlisted Adapter。UI 不得执行任意 she
 
 ## 阶段 3：DSH Plugin 接入
 
-实现可安装的 `dsh.bundle.patch`、Host Service、Web Client Panel、Runtime Catalog、Session Board 和 Plan Panel。每个可选功能都有独立 loader entry、错误边界、disposer、卸载、重载和禁用恢复路径。
+实现可安装的 `dsh.bundle.patch`、Host Service、Web Client Bundle、Runtime Catalog、Session Board 和 Plan Panel。公开分发使用一个可安装的 Bundle；Bundle 内的每个可选功能都有独立 Cordis effect、Slot disposer、错误边界、卸载、重载和禁用恢复路径。
 
 验收：隔离 Web Profile 冷启动、亮暗色检查、控制台检查、停止/卸载/重载和仅禁用新增行的恢复检查通过。
 
@@ -109,9 +109,10 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 
 ## 当前状态
 
-阶段 0 已完成并有本地提交和 DeepSeek Pro 审核记录。当前唯一执行阶段
-是阶段 2；阶段 1 的实现规范位于
+阶段 0、阶段 1、阶段 2 和阶段 3 已完成并有本地提交和 DeepSeek Pro 审核记录。当前唯一执行阶段
+是阶段 4；阶段 1 的实现规范位于
 [`docs/roadmap/stage-1-foundation-contract.md`](roadmap/stage-1-foundation-contract.md)。
 阶段 2 的实现规范位于
 [`docs/roadmap/stage-2-runtime-manager.md`](roadmap/stage-2-runtime-manager.md)。
-阶段 3 及之后仍为计划，不得跨阶段实现 DSH Bundle 或 Client UI。
+阶段 3 的实现规范位于
+[`docs/roadmap/stage-3-dsh-plugin.md`](roadmap/stage-3-dsh-plugin.md)。阶段 4 及之后仍为计划；阶段 4 的实现必须另建隔离设计和审核包，先锁定持久化、知识引用和隐私边界，再开始接入。

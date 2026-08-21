@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added the Stage 3 installable DSH Bundle with a strict Host Typert manifest,
+  bounded Remote projections, and Runtime Catalog, Session Board, and Plan
+  Panel Web contributions.
+- Added tarball-safe packaging without sibling `file:packages/*` dependencies,
+  additive Settings Slot registration, local panel error boundaries, lifecycle
+  disposers, and isolated DSH Web validation.
 - Added the source-only Stage 2 Runtime Manager MVP with allowlisted DSH
   adapters, isolated homes, bounded stop recovery, and lifecycle tests.
 - Added Stage 1 runtime-neutral contracts, public JSON Schemas, synthetic
@@ -10,4 +16,5 @@
   rules, and staged roadmap.
 - Added synthetic Runtime configuration examples.
 - Added a repeatable public safe-core scan and explicit npm package exclusions.
-- No Runtime Manager, DSH Bundle, or Client UI is implemented yet.
+- GitHub publication, Release creation, and `awesome-dsh-plugin` submission
+  have not occurred.

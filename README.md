@@ -6,12 +6,14 @@ knowledge references.
 
 ## Status
 
-The repository is currently in Stage 2: public foundation contracts and a
-source-only local Runtime Manager MVP. DSH Bundle and Client UI integration
-are not implemented yet.
-Lifecycle terms such as start, stop, unload, reload, disable, and recovery are
-future acceptance criteria in the roadmap at this stage, not shipped runtime
-features.
+The repository has completed Stage 3 locally: public contracts, an allowlisted
+Runtime Manager MVP, and one installable DSH Bundle with Host Typert and Web
+Client panels. GitHub publication, Release creation, and `awesome-dsh-plugin`
+submission remain explicitly unauthorized and are not claimed here.
+
+The Web panels are read-only projections in this stage. Runtime start/stop and
+health behavior remains in the source Runtime Manager API; a durable plan and
+knowledge bridge is planned for Stage 4.
 
 ## Why this exists
 
@@ -31,6 +33,8 @@ versioned DSH Bundle that can present the control plane inside DSH.
 - Start, stop, and health-check runtimes through allowlisted adapters.
 - Connect Sessions to plans, artifacts, and knowledge references.
 - Provide an additive DSH Host/Client integration panel.
+- Show bounded Runtime Catalog, Session Board, and Plan Panel projections in
+  DSH Web.
 - Add replaceable scenario adapters, including an interview-learning example.
 - Validate releases in an isolated DSH Profile before public publication.
 
@@ -52,20 +56,31 @@ examples use placeholders and synthetic identifiers.
 - [Review protocol](docs/review-protocol.md)
 - [Stage 1 foundation contract](docs/roadmap/stage-1-foundation-contract.md)
 - [Stage 2 Runtime Manager](docs/roadmap/stage-2-runtime-manager.md)
+- [Stage 3 DSH Bundle and Client panels](docs/roadmap/stage-3-dsh-plugin.md)
 - [Long-term roadmap](docs/dsh-control-plane-roadmap.md)
 
 ## DSH integration direction
 
-The target plugin package will provide a `dsh.bundle` patch layer and, when
-the selected DSH version supports it, a Web Client contribution through the
-`dsh.client` contract. The exact peer versions and injected Client packages
-will be locked after the target DSH release is selected and verified.
+The current target is DSH `0.1.0-rc.8`. The root package provides a
+`dsh.bundle` patch layer, a strict `./typert` Host manifest, and one checked-in
+`./client` bundle. Internal source modules are composed into this one
+installable package so a tarball does not depend on sibling `file:` packages.
+The Web contribution uses additive Settings Slots and local failure boundaries.
 
 ## Development status
 
-The Stage 1 contracts and Stage 2 Runtime Manager are source-only. This
-repository is not yet an installable DSH Bundle. Do not install this directory
-into a production Profile. Bundle and Client integration begins in Stage 3.
+The Stage 1 contracts and Stage 2 Runtime Manager remain usable as source
+modules. Stage 3 adds the public Bundle distribution. Build and inspect it with:
+
+```sh
+npm run build:dsh
+npm test
+npm run check:public
+npm pack --dry-run
+```
+
+Use an isolated DSH Profile for runtime checks. Do not install this directory
+or a locally configured Profile into a production workspace.
 
 ## License
 
