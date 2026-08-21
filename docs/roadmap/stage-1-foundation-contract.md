@@ -17,7 +17,8 @@ Every record has:
 }
 ```
 
-`kind` is stable and selects one of the six public records:
+At Stage 1, `kind` was stable and selected six public records. Later roadmap
+stages may add compatible contract kinds, such as the Stage 5 `scenario` record:
 
 - `runtime`: an adapter-backed Runtime registration and capability summary;
 - `profile`: a named DSH Profile reference under a Runtime;
@@ -64,7 +65,7 @@ owned by a later adapter and never serialized into the public record.
 
 `examples/contracts/*.fixture.json` uses synthetic IDs and timestamps only.
 Fixtures are standalone JSON and do not depend on a local Profile or private
-Knowledge provider. `tests/contracts.test.mjs` covers all six records,
+Knowledge provider. The Stage 1 test suite covered all six records,
 round-trip preservation, version compatibility, malformed data, unsafe values,
 and schema-file parseability.
 

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/scenario.schema.json",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["sourceType", "commit", "license"],
+      "properties": {
+        "sourceType": { "enum": ["repository", "fixture"] },
+        "repositoryUrl": { "type": "string", "pattern": "^https:\\/\\/[^\\s]{1,220}$" },
+        "sourceRef": { "$ref": "./common.schema.json#/$defs/opaqueReference" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "release": { "$ref": "./common.schema.json#/$defs/label" },
+        "license": { "enum": ["MIT", "Apache-2.0", "GPL-3.0", "BSD-3-Clause", "CC-BY-4.0", "CC0-1.0", "custom", "unknown"] }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": { "sourceType": { "const": "repository" } },
+          "required": ["repositoryUrl"]
+        },
+        {
+          "properties": { "sourceType": { "const": "fixture" } },
+          "required": ["sourceRef"]
+        }
+      ]
+    },
+    "topic": {
+      "type": "object",
+      "required": ["id", "title", "questionCount", "answeredCount", "progress", "status"],
+      "properties": {
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "title": { "$ref": "./common.schema.json#/$defs/label" },
+        "questionCount": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "answeredCount": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "status": { "enum": ["todo", "in-progress", "completed"] }
+      },
+      "additionalProperties": false
+    },
+    "questionSet": {
+      "type": "object",
+      "required": ["total", "answered", "mode", "topicIds"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "answered": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "mode": { "enum": ["practice", "interview", "mixed"] },
+        "topicIds": { "$ref": "./common.schema.json#/$defs/idArray" }
+      },
+      "additionalProperties": false
+    },
+    "scenario": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "title", "adapterId", "status", "source", "planId", "topics", "questionSet"],
+      "properties": {
+        "kind": { "const": "scenario" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "title": { "$ref": "./common.schema.json#/$defs/label" },
+        "adapterId": { "$ref": "./common.schema.json#/$defs/id" },
+        "status": { "enum": ["available", "active", "paused", "completed", "disabled", "error"] },
+        "source": { "$ref": "#/$defs/source" },
+        "planId": { "$ref": "./common.schema.json#/$defs/id" },
+        "sessionIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "artifactIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "knowledgeReferenceIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "topics": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/topic" } },
+        "questionSet": { "$ref": "#/$defs/questionSet" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/scenario"
+}

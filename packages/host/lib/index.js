@@ -51,6 +51,41 @@ const knowledgeReferenceSchema = z.object({
   planIds: idArray,
   artifactIds: idArray,
 }).readonly();
+const scenarioSourceSchema = z.object({
+  sourceType: z.enum(["repository", "fixture"]),
+  repositoryUrl: z.string().regex(/^https:\/\/[^\s]{1,220}$/).optional(),
+  sourceRef: opaqueReference.optional(),
+  commit: z.string().regex(/^[0-9a-f]{40}$/),
+  release: z.string().min(1).max(120).optional(),
+  license: z.enum(["MIT", "Apache-2.0", "GPL-3.0", "BSD-3-Clause", "CC-BY-4.0", "CC0-1.0", "custom", "unknown"]),
+}).readonly();
+const scenarioTopicSchema = z.object({
+  id: z.string().min(1).max(120),
+  title: z.string().max(160),
+  questionCount: z.number().int().min(0).max(10000),
+  answeredCount: z.number().int().min(0).max(10000),
+  progress: z.number().int().min(0).max(100),
+  status: z.enum(["todo", "in-progress", "completed"]),
+}).readonly();
+const questionSetSchema = z.object({
+  total: z.number().int().min(0).max(10000),
+  answered: z.number().int().min(0).max(10000),
+  mode: z.enum(["practice", "interview", "mixed"]),
+  topicIds: idArray,
+}).readonly();
+const scenarioSchema = z.object({
+  scenarioId: z.string().min(1).max(120),
+  adapterId: z.string().regex(/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/),
+  title: z.string().max(160),
+  status: z.enum(["available", "active", "paused", "completed", "disabled", "error"]),
+  source: scenarioSourceSchema,
+  planId: z.string().min(1).max(120),
+  sessionIds: idArray,
+  artifactIds: idArray,
+  knowledgeReferenceIds: idArray,
+  topics: z.array(scenarioTopicSchema).max(64),
+  questionSet: questionSetSchema,
+}).readonly();
 
 const configSchema = z.object({
   runtimes: z.array(runtimeSchema).max(64).default([]),
@@ -58,6 +93,7 @@ const configSchema = z.object({
   plans: z.array(planSchema).max(256).default([]),
   artifacts: z.array(artifactSchema).max(256).default([]),
   knowledgeReferences: z.array(knowledgeReferenceSchema).max(256).default([]),
+  scenarios: z.array(scenarioSchema).max(64).default([]),
 }).default({});
 
 const PLAN_STATUS = {
@@ -176,6 +212,10 @@ export class ControlPlaneGateway extends TypertRemoteService {
         artifactIds: reference.artifactIds,
       }))),
     };
+  }
+
+  scenarioCatalog() {
+    return { scenarios: detached(this.snapshot.scenarios) };
   }
 }
 

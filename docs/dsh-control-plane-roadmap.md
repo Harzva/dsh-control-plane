@@ -13,6 +13,7 @@
 公开仓库可以包含：
 
 - Runtime、Profile、Preset、Session、Plan、Knowledge Reference 的公开 schema；
+- Scenario Adapter 和场景摘要的公开 schema；
 - 多 Runtime 管理器的通用接口和安全 Adapter；
 - DSH Host Service 和 Client Panel 的插件集成；
 - 计划、知识引用和场景适配器协议；
@@ -35,7 +36,8 @@ dsh-control-plane
 │   ├── Runtime Registry
 │   ├── Profile / Preset Registry
 │   ├── Session Bridge
-│   └── Plan / Knowledge References
+│   ├── Plan / Knowledge References
+│   └── Scenario Adapter Registry
 │
 ├── DSH Integration Bundle
 │   ├── dsh.bundle.patch
@@ -109,8 +111,8 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 
 ## 当前状态
 
-阶段 0、阶段 1、阶段 2、阶段 3 和阶段 4 已完成并有本地提交和 DeepSeek Pro 审核记录。当前唯一执行阶段
-是阶段 5；阶段 1 的实现规范位于
+阶段 0、阶段 1、阶段 2、阶段 3、阶段 4 和阶段 5 已完成并有本地提交、隔离
+DSH 验证和 DeepSeek Pro 审核记录。当前唯一执行阶段是阶段 6；阶段 1 的实现规范位于
 [`docs/roadmap/stage-1-foundation-contract.md`](roadmap/stage-1-foundation-contract.md)。
 阶段 2 的实现规范位于
 [`docs/roadmap/stage-2-runtime-manager.md`](roadmap/stage-2-runtime-manager.md)。
@@ -118,5 +120,7 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 [`docs/roadmap/stage-3-dsh-plugin.md`](roadmap/stage-3-dsh-plugin.md)。阶段 4
 的实现规范位于
 [`docs/roadmap/stage-4-plan-knowledge-bridge.md`](roadmap/stage-4-plan-knowledge-bridge.md)。
-阶段 5 及之后仍为计划；阶段 5 的实现必须另建隔离设计和审核包，先锁定
-场景适配器契约和来源许可边界，再开始接入。
+阶段 5 的实现规范位于
+[`docs/roadmap/stage-5-scenario-adapters.md`](roadmap/stage-5-scenario-adapters.md)。
+阶段 5 已完成；阶段 6 及之后仍为计划。Stage 6 的专项安全、测试和 DeepSeek Pro
+审核工作尚未开始，Release 或 awesome 收录也未完成。

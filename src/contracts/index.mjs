@@ -16,6 +16,7 @@ export const CONTRACT_KINDS = Object.freeze([
   'plan',
   'artifact',
   'knowledge-reference',
+  'scenario',
 ])
 
 const SCHEMA_VERSION_PATTERN = /^(\d+)\.(\d+)$/
@@ -23,6 +24,9 @@ const ID_PATTERN = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/
 const REF_PATTERN = /^(?:fixture|local-config|opaque):\/\/[a-z0-9][a-z0-9._/-]*$/
 const TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/
 const SEMVER_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/
+const SOURCE_COMMIT_PATTERN = /^[0-9a-f]{40}$/
+const HTTPS_URL_PATTERN = /^https:\/\/[^\s]{1,220}$/
+const SCENARIO_LICENSES = ['MIT', 'Apache-2.0', 'GPL-3.0', 'BSD-3-Clause', 'CC-BY-4.0', 'CC0-1.0', 'custom', 'unknown']
 const PRIVATE_TEXT_PATTERNS = [
   /\/Users\//,
   /\/Volumes\//,
@@ -147,6 +151,24 @@ const RULES = {
       artifactIds: { type: 'idArray' },
     },
   },
+  scenario: {
+    required: ['kind', 'schemaVersion', 'id', 'title', 'adapterId', 'status', 'source', 'planId', 'topics', 'questionSet'],
+    fields: {
+      kind: { type: 'const', value: 'scenario' },
+      schemaVersion: { type: 'schemaVersion' },
+      id: { type: 'id' },
+      title: { type: 'label' },
+      adapterId: { type: 'id' },
+      status: { type: 'enum', values: ['available', 'active', 'paused', 'completed', 'disabled', 'error'] },
+      source: { type: 'scenarioSource' },
+      planId: { type: 'id' },
+      sessionIds: { type: 'idArray' },
+      artifactIds: { type: 'idArray' },
+      knowledgeReferenceIds: { type: 'idArray' },
+      topics: { type: 'scenarioTopics' },
+      questionSet: { type: 'questionSet' },
+    },
+  },
 }
 
 const REFERENCE_ONLY_FORBIDDEN_KEYS = new Set([
@@ -156,6 +178,14 @@ const REFERENCE_ONLY_FORBIDDEN_KEYS = new Set([
   'markdown',
   'markdownContent',
   'messages',
+  'question',
+  'questionText',
+  'answer',
+  'answers',
+  'choice',
+  'explanation',
+  'html',
+  'code',
   'rawChat',
   'rawContent',
   'transcript',
@@ -300,6 +330,18 @@ function validateField(value, path, rule, errors) {
     if (typeof value !== 'string' || !/^sha256:[a-f0-9]{64}$/.test(value)) errors.push(`${path} must be a sha256 reference`)
     return
   }
+  if (rule.type === 'scenarioSource') {
+    validateScenarioSource(value, path, errors)
+    return
+  }
+  if (rule.type === 'scenarioTopics') {
+    validateScenarioTopics(value, path, errors)
+    return
+  }
+  if (rule.type === 'questionSet') {
+    validateQuestionSet(value, path, errors)
+    return
+  }
   if (rule.type === 'planItems') {
     if (!Array.isArray(value) || value.length > 128) {
       errors.push(`${path} must be an array with at most 128 items`)
@@ -320,6 +362,58 @@ function validateField(value, path, rule, errors) {
       if (item.dependsOn !== undefined) validateField(item.dependsOn, `${itemPath}.dependsOn`, { type: 'idArray' }, errors)
     })
   }
+}
+
+function validateScenarioSource(value, path, errors) {
+  if (!isPlainObject(value)) {
+    errors.push(`${path} must be a plain source metadata object`)
+    return
+  }
+  if (!['repository', 'fixture'].includes(value.sourceType)) errors.push(`${path}.sourceType must use a supported source type`)
+  if (typeof value.commit !== 'string' || !SOURCE_COMMIT_PATTERN.test(value.commit)) errors.push(`${path}.commit must be a bounded lowercase commit id`)
+  if (typeof value.license !== 'string' || !SCENARIO_LICENSES.includes(value.license)) errors.push(`${path}.license must use a supported license status`)
+  if (value.sourceType === 'repository') {
+    if (typeof value.repositoryUrl !== 'string' || !HTTPS_URL_PATTERN.test(value.repositoryUrl)) errors.push(`${path}.repositoryUrl must be an https URL`)
+  } else if (typeof value.sourceRef !== 'string' || !REF_PATTERN.test(value.sourceRef)) {
+    errors.push(`${path}.sourceRef must be an opaque fixture reference`)
+  }
+  if (value.release !== undefined && (typeof value.release !== 'string' || value.release.length === 0 || value.release.length > 120)) {
+    errors.push(`${path}.release must be a bounded release label`)
+  }
+}
+
+function validateScenarioTopics(value, path, errors) {
+  if (!Array.isArray(value) || value.length > 64) {
+    errors.push(`${path} must be an array with at most 64 topics`)
+    return
+  }
+  const ids = new Set()
+  value.forEach((topic, index) => {
+    const topicPath = `${path}[${index}]`
+    if (!isPlainObject(topic)) {
+      errors.push(`${topicPath} must be a plain object`)
+      return
+    }
+    if (typeof topic.id !== 'string' || !ID_PATTERN.test(topic.id)) errors.push(`${topicPath}.id must be a lowercase public identifier`)
+    if (ids.has(topic.id)) errors.push(`${path} must not contain duplicate topic ids`)
+    ids.add(topic.id)
+    if (typeof topic.title !== 'string' || topic.title.trim().length === 0 || topic.title.length > 200) errors.push(`${topicPath}.title must be a non-empty short label`)
+    if (!Number.isInteger(topic.questionCount) || topic.questionCount < 0 || topic.questionCount > 10000) errors.push(`${topicPath}.questionCount must be between 0 and 10000`)
+    if (!Number.isInteger(topic.answeredCount) || topic.answeredCount < 0 || topic.answeredCount > (Number.isInteger(topic.questionCount) ? topic.questionCount : 10000)) errors.push(`${topicPath}.answeredCount must not exceed questionCount`)
+    if (!Number.isInteger(topic.progress) || topic.progress < 0 || topic.progress > 100) errors.push(`${topicPath}.progress must be between 0 and 100`)
+    if (!['todo', 'in-progress', 'completed'].includes(topic.status)) errors.push(`${topicPath}.status must use a supported topic status`)
+  })
+}
+
+function validateQuestionSet(value, path, errors) {
+  if (!isPlainObject(value)) {
+    errors.push(`${path} must be a plain question-set summary`)
+    return
+  }
+  if (!Number.isInteger(value.total) || value.total < 0 || value.total > 10000) errors.push(`${path}.total must be between 0 and 10000`)
+  if (!Number.isInteger(value.answered) || value.answered < 0 || value.answered > (Number.isInteger(value.total) ? value.total : 10000)) errors.push(`${path}.answered must not exceed total`)
+  if (!['practice', 'interview', 'mixed'].includes(value.mode)) errors.push(`${path}.mode must use a supported question-set mode`)
+  validateField(value.topicIds, `${path}.topicIds`, { type: 'idArray' }, errors)
 }
 
 export function validateContract(value, expectedKind) {

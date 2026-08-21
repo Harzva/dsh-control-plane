@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added Stage 5 Scenario Adapter contracts and replaceable Generic Project,
+  Developer Workspace, BrandOS, and Interview Learning metadata adapters.
+- Added source commit/license provenance and a read-only DSH Scenario Catalog;
+  the Interview Learning example contains topic summaries only, not question
+  or answer content.
 - Added the Stage 4 reference-only bridge for Plans, Artifacts, and Knowledge
   References, including bounded links, opaque refs, and metadata-only Provider
   operations.

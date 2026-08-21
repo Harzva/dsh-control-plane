@@ -6,11 +6,11 @@ knowledge references.
 
 ## Status
 
-The repository has completed Stage 4 locally: public contracts, an allowlisted
-Runtime Manager MVP, one installable DSH Bundle, and a reference-only bridge for
-Plans, Artifacts, and Knowledge References. GitHub publication, Release
-creation, and `awesome-dsh-plugin` submission remain explicitly unauthorized
-and are not claimed here.
+The repository has completed Stage 5 locally and is entering Stage 6:
+public contracts, an allowlisted Runtime Manager MVP, one installable DSH Bundle,
+a reference-only Plan/Artifact/Knowledge bridge, and replaceable Scenario
+Adapters. GitHub publication, Release creation, and `awesome-dsh-plugin`
+submission remain explicitly unauthorized and are not claimed here.
 
 The Web panels are read-only projections. Runtime start/stop and health behavior
 remains in the source Runtime Manager API. The Stage 4 bridge resolves only
@@ -37,7 +37,7 @@ versioned DSH Bundle that can present the control plane inside DSH.
 - Provide an additive DSH Host/Client integration panel.
 - Show bounded Runtime Catalog, Session Board, Plan Panel, Artifact Board, and
   Knowledge Reference projections in DSH Web.
-- Add replaceable scenario adapters, including an interview-learning example.
+- Use and extend replaceable scenario adapters, including an interview-learning example.
 - Validate releases in an isolated DSH Profile before public publication.
 
 ## Public safe-core
@@ -60,6 +60,7 @@ examples use placeholders and synthetic identifiers.
 - [Stage 2 Runtime Manager](docs/roadmap/stage-2-runtime-manager.md)
 - [Stage 3 DSH Bundle and Client panels](docs/roadmap/stage-3-dsh-plugin.md)
 - [Stage 4 Plan / Knowledge Bridge](docs/roadmap/stage-4-plan-knowledge-bridge.md)
+- [Stage 5 Scenario Adapters](docs/roadmap/stage-5-scenario-adapters.md)
 - [Long-term roadmap](docs/dsh-control-plane-roadmap.md)
 
 ## DSH integration direction
@@ -72,9 +73,10 @@ The Web contribution uses additive Settings Slots and local failure boundaries.
 
 ## Development status
 
-The Stage 1 contracts, Stage 2 Runtime Manager, and Stage 4 reference bridge
-remain usable as source modules. Stage 3 and Stage 4 are included in the public
-Bundle. Build and inspect it with:
+The Stage 1 contracts, Stage 2 Runtime Manager, Stage 4 reference bridge, and
+Stage 5 scenario adapters remain usable as source modules. Stage 3–5 are
+included in the public Bundle. Stage 6 security and release-readiness work is
+not complete. Build and inspect it with:
 
 ```sh
 npm run build:dsh

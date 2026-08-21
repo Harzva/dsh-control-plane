@@ -50,3 +50,124 @@
           - plan.fixture.stage-three
         artifactIds:
           - artifact.fixture.stage-three-notes
+    scenarios:
+      - scenarioId: scenario.fixture.interview-learning
+        adapterId: interview-learning
+        title: Agent Interview Learning
+        status: active
+        source:
+          sourceType: repository
+          repositoryUrl: https://github.com/Harzva/Agent-Job-Interview
+          commit: c073c8e0c026d5e38064136062641d86f244012e
+          license: unknown
+        planId: plan.fixture.stage-three
+        sessionIds:
+          - session.fixture.review
+        artifactIds:
+          - artifact.fixture.stage-three-notes
+        knowledgeReferenceIds:
+          - knowledge.fixture.stage-three-guide
+        topics:
+          - id: demand-validation
+            title: 产出路径与需求验证
+            questionCount: 50
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: metrics
+            title: 指标体系与数据驱动
+            questionCount: 50
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: evaluation
+            title: 评估体系四阶段
+            questionCount: 47
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: fault-tolerance
+            title: 容错兜底链路
+            questionCount: 48
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: memory
+            title: Memory 分层设计
+            questionCount: 47
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: multi-agent
+            title: Multi-Agent 架构
+            questionCount: 50
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: state-management
+            title: 状态管理
+            questionCount: 50
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: ops-deployment
+            title: 运维部署
+            questionCount: 50
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: cost-optimization
+            title: 成本优化
+            questionCount: 50
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: security
+            title: 安全合规
+            questionCount: 45
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: tool-ops
+            title: 工具运维
+            questionCount: 39
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: prompt-ops
+            title: Prompt 运维
+            questionCount: 45
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: data-flywheel
+            title: 数据飞轮
+            questionCount: 35
+            answeredCount: 0
+            progress: 0
+            status: todo
+          - id: hitl
+            title: HITL（人机协同）
+            questionCount: 41
+            answeredCount: 0
+            progress: 0
+            status: todo
+        questionSet:
+          total: 647
+          answered: 0
+          mode: practice
+          topicIds:
+            - demand-validation
+            - metrics
+            - evaluation
+            - fault-tolerance
+            - memory
+            - multi-agent
+            - state-management
+            - ops-deployment
+            - cost-optimization
+            - security
+            - tool-ops
+            - prompt-ops
+            - data-flywheel
+            - hitl

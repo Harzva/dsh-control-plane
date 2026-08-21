@@ -1,0 +1,42 @@
+{
+  "kind": "scenario",
+  "schemaVersion": "1.0",
+  "id": "scenario.fixture.interview",
+  "title": "Synthetic interview learning scenario",
+  "adapterId": "interview-learning",
+  "status": "active",
+  "source": {
+    "sourceType": "repository",
+    "repositoryUrl": "https://github.com/Harzva/Agent-Job-Interview",
+    "commit": "c073c8e0c026d5e38064136062641d86f244012e",
+    "license": "unknown"
+  },
+  "planId": "plan.fixture.interview",
+  "sessionIds": ["session.fixture.demo"],
+  "artifactIds": ["artifact.fixture.notes"],
+  "knowledgeReferenceIds": ["knowledge.fixture.guide"],
+  "topics": [
+    {
+      "id": "topic.fixture.scope",
+      "title": "Synthetic scope topic",
+      "questionCount": 60,
+      "answeredCount": 0,
+      "progress": 0,
+      "status": "todo"
+    },
+    {
+      "id": "topic.fixture.review",
+      "title": "Synthetic review topic",
+      "questionCount": 40,
+      "answeredCount": 0,
+      "progress": 0,
+      "status": "todo"
+    }
+  ],
+  "questionSet": {
+    "total": 100,
+    "answered": 0,
+    "mode": "practice",
+    "topicIds": ["topic.fixture.scope", "topic.fixture.review"]
+  }
+}

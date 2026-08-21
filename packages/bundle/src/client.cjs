@@ -4,6 +4,7 @@ const sessionBoard = require("../../session-board/src/client.cjs");
 const planPanel = require("../../plan-panel/src/client.cjs");
 const artifactBoard = require("../../artifact-board/src/client.cjs");
 const knowledgeReferenceCatalog = require("../../knowledge-reference-catalog/src/client.cjs");
+const scenarioCatalog = require("../../scenario-catalog/src/client.cjs");
 
 async function apply(ctx) {
   const disposeRemote = await remoteClient.apply(ctx);
@@ -12,6 +13,7 @@ async function apply(ctx) {
   planPanel.apply(ctx);
   artifactBoard.apply(ctx);
   knowledgeReferenceCatalog.apply(ctx);
+  scenarioCatalog.apply(ctx);
   return async () => {
     await disposeRemote?.();
   };

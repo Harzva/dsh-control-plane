@@ -19,6 +19,19 @@ await mkdir(join(root, "lib"), { recursive: true });
 await writeFile(join(root, "lib/bridge.js"), `${core.outputFiles[0].text.trimEnd()}\n`, "utf8");
 console.log("built lib/bridge.js");
 
+const scenarios = await build({
+  entryPoints: [join(root, "src/scenarios/index.mjs")],
+  bundle: true,
+  platform: "node",
+  format: "esm",
+  target: "node22",
+  write: false,
+  sourcemap: false,
+  legalComments: "none",
+});
+await writeFile(join(root, "lib/scenarios.js"), `${scenarios.outputFiles[0].text.trimEnd()}\n`, "utf8");
+console.log("built lib/scenarios.js");
+
 const bundles = [
   {
     id: "dsh-control-plane",

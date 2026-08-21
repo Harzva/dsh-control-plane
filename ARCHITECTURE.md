@@ -8,6 +8,7 @@ Control Plane Core
   ├─ Profile / Preset Registry
   ├─ Session Bridge
   ├─ Plan / Artifact / Knowledge Reference Bridge
+  ├─ Scenario Adapter Registry
   └─ Health and lifecycle state
           │
 Runtime Adapter Layer
@@ -92,10 +93,22 @@ has no synchronization or upload operation. Markdown is treated as the
 preferred source format for future adapters; this repository does not read the
 Markdown body.
 
-The DSH Host turns the graph into three read-only projections: Plan Panel,
-Artifact Board, and Knowledge Reference Catalog. Each Client contribution is
+The DSH Host turns the graph into four read-only projections: Plan Panel,
+Artifact Board, Knowledge Reference Catalog, and Scenario Catalog. Each Client contribution is
 an additive Settings Slot with its own effect, disposer, error boundary, and
 recovery behavior.
+
+## Scenario adapters
+
+Scenario adapters are replaceable metadata producers. The built-in adapters use
+one protocol for Generic Project, Developer Workspace, BrandOS, and Interview
+Learning. They return bounded topic/question-set summaries plus Plan, Session,
+Artifact, Knowledge Reference, and source provenance links. They do not read
+directories, fetch repositories, upload question content, or mutate Sessions.
+
+External sources carry a pinned commit and an explicit license status. An
+unknown license is preserved as `unknown`; the control plane never infers a
+license from a repository name or silently republishes upstream content.
 
 ## Cross-boundary data
 

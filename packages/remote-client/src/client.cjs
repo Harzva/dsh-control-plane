@@ -49,6 +49,39 @@ const knowledgeReferenceSchema = z.object({
   artifactIds: z.array(z.string()),
 }).readonly();
 
+const scenarioSchema = z.object({
+  scenarioId: z.string(),
+  adapterId: z.string(),
+  title: z.string(),
+  status: z.enum(["available", "active", "paused", "completed", "disabled", "error"]),
+  source: z.object({
+    sourceType: z.enum(["repository", "fixture"]),
+    repositoryUrl: z.string().optional(),
+    sourceRef: z.string().optional(),
+    commit: z.string().regex(/^[0-9a-f]{40}$/),
+    release: z.string().optional(),
+    license: z.enum(["MIT", "Apache-2.0", "GPL-3.0", "BSD-3-Clause", "CC-BY-4.0", "CC0-1.0", "custom", "unknown"]),
+  }).readonly(),
+  planId: z.string(),
+  sessionIds: z.array(z.string()),
+  artifactIds: z.array(z.string()),
+  knowledgeReferenceIds: z.array(z.string()),
+  topics: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    questionCount: z.number().int(),
+    answeredCount: z.number().int(),
+    progress: z.number().int(),
+    status: z.enum(["todo", "in-progress", "completed"]),
+  }).readonly()),
+  questionSet: z.object({
+    total: z.number().int(),
+    answered: z.number().int(),
+    mode: z.enum(["practice", "interview", "mixed"]),
+    topicIds: z.array(z.string()),
+  }).readonly(),
+}).readonly();
+
 const TYPERT_REMOTE = {
   package: "dsh-control-plane",
   descriptors: [
@@ -115,6 +148,19 @@ const TYPERT_REMOTE = {
         mode: "strict",
         typeSymbol: "dsh-control-plane/types#KnowledgeReferenceCatalog",
         schema: z.object({ references: z.array(knowledgeReferenceSchema) }).readonly(),
+      },
+    },
+    {
+      id: "dsh-control-plane#controlPlane/scenarioCatalog",
+      service: "controlPlane",
+      namespace: "controlPlane",
+      method: "scenarioCatalog",
+      invocation: { kind: "direct" },
+      parameters: [],
+      result: {
+        mode: "strict",
+        typeSymbol: "dsh-control-plane/types#ScenarioCatalog",
+        schema: z.object({ scenarios: z.array(scenarioSchema) }).readonly(),
       },
     },
   ],

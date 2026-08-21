@@ -48,12 +48,47 @@ const knowledgeReferenceSchema = z.object({
   planIds: z.array(z.string().min(1).max(120)).max(64),
   artifactIds: z.array(z.string().min(1).max(120)).max(64),
 }).readonly();
+const scenarioSourceSchema = z.object({
+  sourceType: z.enum(["repository", "fixture"]),
+  repositoryUrl: z.string().regex(/^https:\/\/[^\s]{1,220}$/).optional(),
+  sourceRef: z.string().regex(/^(?:fixture|local-config|opaque):\/\/[a-z0-9][a-z0-9._\/-]*$/).max(240).optional(),
+  commit: z.string().regex(/^[0-9a-f]{40}$/),
+  release: z.string().min(1).max(120).optional(),
+  license: z.enum(["MIT", "Apache-2.0", "GPL-3.0", "BSD-3-Clause", "CC-BY-4.0", "CC0-1.0", "custom", "unknown"]),
+}).readonly();
+const scenarioTopicSchema = z.object({
+  id: z.string().min(1).max(120),
+  title: z.string().max(160),
+  questionCount: z.number().int().min(0).max(10000),
+  answeredCount: z.number().int().min(0).max(10000),
+  progress: z.number().int().min(0).max(100),
+  status: z.enum(["todo", "in-progress", "completed"]),
+}).readonly();
+const scenarioSchema = z.object({
+  scenarioId: z.string().min(1).max(120),
+  adapterId: z.string().regex(/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/),
+  title: z.string().max(160),
+  status: z.enum(["available", "active", "paused", "completed", "disabled", "error"]),
+  source: scenarioSourceSchema,
+  planId: z.string().min(1).max(120),
+  sessionIds: z.array(z.string().min(1).max(120)).max(64),
+  artifactIds: z.array(z.string().min(1).max(120)).max(64),
+  knowledgeReferenceIds: z.array(z.string().min(1).max(120)).max(64),
+  topics: z.array(scenarioTopicSchema).max(64),
+  questionSet: z.object({
+    total: z.number().int().min(0).max(10000),
+    answered: z.number().int().min(0).max(10000),
+    mode: z.enum(["practice", "interview", "mixed"]),
+    topicIds: z.array(z.string().min(1).max(120)).max(64),
+  }).readonly(),
+}).readonly();
 
 const runtimeCatalogSchema = z.object({ runtimes: z.array(runtimeSchema).max(64) }).readonly();
 const sessionBoardSchema = z.object({ sessions: z.array(sessionSchema).max(256) }).readonly();
 const planPanelSchema = z.object({ plans: z.array(planSchema).max(256) }).readonly();
 const artifactBoardSchema = z.object({ artifacts: z.array(artifactSchema).max(256) }).readonly();
 const knowledgeReferenceCatalogSchema = z.object({ references: z.array(knowledgeReferenceSchema).max(256) }).readonly();
+const scenarioCatalogSchema = z.object({ scenarios: z.array(scenarioSchema).max(64) }).readonly();
 
 export const TYPERT = {
   package: "dsh-control-plane-host",
@@ -127,6 +162,20 @@ export const TYPERT = {
         mode: "strict",
         typeSymbol: "dsh-control-plane-host/types#KnowledgeReferenceCatalog",
         schema: knowledgeReferenceCatalogSchema,
+      },
+      sourceLocation: { file: "packages/host/src/index.ts", line: 1, column: 1 },
+    },
+    {
+      id: "dsh-control-plane-host#controlPlane/scenarioCatalog",
+      service: "controlPlane",
+      namespace: "controlPlane",
+      method: "scenarioCatalog",
+      invocation: { kind: "direct" },
+      parameters: [],
+      result: {
+        mode: "strict",
+        typeSymbol: "dsh-control-plane-host/types#ScenarioCatalog",
+        schema: scenarioCatalogSchema,
       },
       sourceLocation: { file: "packages/host/src/index.ts", line: 1, column: 1 },
     },
