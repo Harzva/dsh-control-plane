@@ -82,12 +82,11 @@ local candidate gates are complete; the public Tag/Release and repository-state
 checks remain pending authorization. Build and inspect the candidate with:
 
 ```sh
-npm run build:dsh
-npm test
-npm run check:public
-npm run check:history
-npm run pack:dsh
-npm run verify:release-candidate
+pnpm install --frozen-lockfile
+pnpm run build:dsh
+pnpm run check
+pnpm run pack:dsh
+pnpm run verify:release-candidate
 ```
 
 Use an isolated DSH Profile for runtime checks. Do not install this directory

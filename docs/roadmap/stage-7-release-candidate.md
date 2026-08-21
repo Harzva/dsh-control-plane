@@ -20,12 +20,13 @@ read-only Profile smoke check. It never uses the user's Profile or real
 
 - `package.json` is public (`private: false`), MIT licensed, and points at the
   public GitHub repository.
-- `package-lock.json` is committed with lockfile version 3 and matches the
-  package name and version.
+- `package-lock.json` remains available for npm-based contributors, while the
+  canonical DSH release path is pinned by `pnpm-lock.yaml` and
+  `pnpm-workspace.yaml`.
 - `dsh.bundle.patch`, the Web `dsh.client` declaration, `./client`, and the
   strict Host manifest remain aligned with the DSH `0.1.0-rc.8` contract.
-- `.github/workflows/ci.yml` runs locked installation, Bundle build, tests,
-  public-safe/history scans, and tarball verification on Node 22 and 24.
+- `.github/workflows/ci.yml` runs a frozen pnpm installation, Bundle build,
+  tests, public-safe/history scans, and tarball verification on Node 22 and 24.
 - `scripts/pack-dsh.mjs` creates a fresh ignored `artifacts/*.tgz` candidate;
   `scripts/verify-release-candidate.mjs` checks its manifest, file list, and
   private/development-only exclusions.
@@ -37,11 +38,11 @@ read-only Profile smoke check. It never uses the user's Profile or real
 Run these commands from the repository root:
 
 ```sh
-npm ci
-npm run build:dsh
-npm run check
-npm run pack:dsh
-npm run verify:release-candidate
+pnpm install --frozen-lockfile
+pnpm run build:dsh
+pnpm run check
+pnpm run pack:dsh
+pnpm run verify:release-candidate
 node /path/to/preflight-dsh-extension.mjs .
 node scripts/verify-dsh-offline.mjs \
   --dsh "${DSH_BIN}" \

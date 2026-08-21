@@ -8,12 +8,14 @@ const execFileAsync = promisify(execFile);
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 const lockfile = JSON.parse(await readFile(join(root, "package-lock.json"), "utf8"));
+const pnpmLockfile = await readFile(join(root, "pnpm-lock.yaml"), "utf8");
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
 assert(manifest.private !== true, "public package must not be private");
+assert(manifest.packageManager === "pnpm@11.19.0", "packageManager must pin the DSH release package manager");
 assert(/^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.version), "package version must be semver");
 assert(manifest.license === "MIT", "package license must be MIT");
 assert(manifest.repository?.url === "https://github.com/Harzva/dsh-control-plane.git", "repository URL is not the public repo");
@@ -26,6 +28,8 @@ assert(manifest.files?.includes("README.md"), "README.md is not included in file
 assert(lockfile.lockfileVersion === 3, "package-lock.json must use lockfile version 3");
 assert(lockfile.name === manifest.name && lockfile.version === manifest.version, "lockfile root metadata differs from package manifest");
 assert(lockfile.packages?.[""].version === manifest.version, "lockfile package root differs from package manifest");
+assert(/^lockfileVersion:\s*['"]?9\.0['"]?/mu.test(pnpmLockfile), "pnpm lockfile must use lockfile version 9");
+assert(/^importers:\s*$/mu.test(pnpmLockfile) && /^\s{2}\.\s*:/mu.test(pnpmLockfile), "pnpm lockfile must contain the root importer");
 
 const tarball = resolve(process.argv[2] ?? join(root, "artifacts", `${manifest.name}-${manifest.version}.tgz`));
 const listing = await execFileAsync("tar", ["-tzf", tarball], {

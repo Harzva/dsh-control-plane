@@ -1,6 +1,7 @@
 {
   "name": "dsh-control-plane",
   "version": "0.1.0",
+  "packageManager": "pnpm@11.19.0",
   "private": false,
   "description": "A local-first developer control plane for multiple DeepSeek Harness runtimes.",
   "type": "module",

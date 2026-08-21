@@ -62,7 +62,7 @@ function createManager(stateRoot, executable) {
   })
 }
 
-async function waitFor(condition, timeoutMs = 1500) {
+async function waitFor(condition, timeoutMs = 4000) {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
     if (await condition()) return

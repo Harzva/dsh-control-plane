@@ -5,6 +5,10 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
+function normalizeBundledModulePaths(text) {
+  return text.replaceAll(/node_modules\/\.pnpm\/[^/]+\/node_modules\//gu, "node_modules/");
+}
+
 const core = await build({
   entryPoints: [join(root, "src/bridge/index.mjs")],
   bundle: true,
@@ -53,7 +57,7 @@ for (const bundle of bundles) {
     sourcemap: false,
     legalComments: "none",
   });
-  const body = result.outputFiles[0].text;
+  const body = normalizeBundledModulePaths(result.outputFiles[0].text);
   const output = [
     "window.__ModuleLoader__.load({",
     `  id: ${JSON.stringify(bundle.id)},`,
