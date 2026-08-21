@@ -66,6 +66,7 @@ examples use placeholders and synthetic identifiers.
 - [Stage 6 Security and DeepSeek Pro Review](docs/roadmap/stage-6-security-review.md)
 - [Stage 7 Release Candidate](docs/roadmap/stage-7-release-candidate.md)
 - [Stage 8 awesome-dsh-plugin Submission](docs/roadmap/stage-8-awesome-submission.md)
+- [Stage 9 Harzva Plugin Registry](docs/roadmap/stage-9-plugin-registry.md)
 - [Long-term roadmap](docs/dsh-control-plane-roadmap.md)
 
 ## DSH integration direction

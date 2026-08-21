@@ -105,14 +105,34 @@ Runtime 管理必须通过显式 allowlisted Adapter。UI 不得执行任意 she
 
 Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 和生成后的 README，运行目录校验、安装 smoke test 和 CI 检查后创建 PR。PR 合并前不能宣称已被收录。
 
-## 阶段 9：长期维护
+## 阶段 9：Harzva Plugin Registry
+
+建立独立的 [`Harzva/dsh-plugin-registry`](https://github.com/Harzva/dsh-plugin-registry)
+作为 Harzva 自有插件的可控发布目录和事实源。第一阶段只做 GitHub-native
+静态注册表、JSON Schema、来源 commit、Release tarball、DSH 兼容矩阵、权限声明、
+许可证和审核证据；不把它包装成官方 DSH 市场，也不复制一个没有治理边界的通用
+marketplace。`dsh-plugin-store` 可以作为未来的 Web/DSH UI，读取这个 registry，
+但不应先于 registry 成为第二个事实源。
+
+现有生态已经有社区市场和目录，因此本项目的差异点应是“Harzva first-party、
+可审计、可禁用、可回滚、只发布公开元数据”：
+
+- `awesome-dsh-plugin`：社区精选列表和上游收录入口；
+- `dsh-market`、`dsh-marketplace`、`dsh-subscribe`：社区市场、安装器或 storefront；
+- `dsh.pub`、`dsh.directory`：公共发现和目录服务。
+
+验收：注册表拥有独立 schema、唯一插件 ID、来源和版本 pin、CI 校验、审核状态、
+撤回/禁用状态和生成索引；`dsh-control-plane` 只通过只读 reference 消费它，不把
+第三方源码、凭证、私有 Profile、原始 Session 或私有知识库同步进去。
+
+## 阶段 10：长期维护
 
 维护 DSH 版本兼容矩阵、Runtime Adapter、Profile/Preset/Slot/Bundle 变更记录、迁移指南、弃用周期和每次发布的 DSH Pro 审核及隐私扫描。
 
 ## 当前状态
 
 阶段 0、阶段 1、阶段 2、阶段 3、阶段 4、阶段 5、阶段 6 和阶段 7 已完成并有本地提交、
-隔离 DSH 验证和 DeepSeek Pro 审核记录。当前唯一执行阶段是阶段 7；阶段 1 的实现规范位于
+隔离 DSH 验证和 DeepSeek Pro 审核记录。阶段 8 已提交 Draft PR，当前等待年龄门槛后重跑；阶段 1 的实现规范位于
 [`docs/roadmap/stage-1-foundation-contract.md`](roadmap/stage-1-foundation-contract.md)。
 阶段 2 的实现规范位于
 [`docs/roadmap/stage-2-runtime-manager.md`](roadmap/stage-2-runtime-manager.md)。
@@ -126,7 +146,10 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 [`docs/roadmap/stage-6-security-review.md`](roadmap/stage-6-security-review.md)。
 Stage 6 已完成；阶段 7 的实现规范位于
 [`docs/roadmap/stage-7-release-candidate.md`](roadmap/stage-7-release-candidate.md)。
-阶段 7 的公共发布已完成：仓库、`main`、`v0.1.0` Tag 和 Release tarball
-均已核验。阶段 8 的实现规范位于
+阶段 7 的公共发布已完成：仓库、`main`、`v0.1.0` Tag、Release tarball 和
+`dsh-plugin` topic 均已核验。阶段 8 的实现规范位于
 [`docs/roadmap/stage-8-awesome-submission.md`](roadmap/stage-8-awesome-submission.md)；
-awesome 收录仍不可提前宣称，必须等待上游 PR 结果。
+当前已创建 Draft PR，但 submission gate 等待仓库满 1 天后重跑，awesome 收录仍不可
+提前宣称。阶段 9 的实现规范位于
+[`docs/roadmap/stage-9-plugin-registry.md`](roadmap/stage-9-plugin-registry.md)，
+仅为计划，尚未创建独立 registry 仓库。
