@@ -19,8 +19,7 @@ it is included until the upstream pull request is merged.
 - Repository: `https://github.com/Harzva/dsh-control-plane`
 - Release: `v0.1.0`
 - DSH target: `0.1.0-rc.8`
-- Required topic: `dsh-plugin` (the maintainer will retry the repository topic
-  update if GitHub API rate limiting allows it).
+- Required topic: `dsh-plugin` (added and verified on the public repository).
 
 ## Gates
 
