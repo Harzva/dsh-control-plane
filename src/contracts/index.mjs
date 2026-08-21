@@ -14,6 +14,7 @@ export const CONTRACT_KINDS = Object.freeze([
   'preset',
   'session',
   'plan',
+  'artifact',
   'knowledge-reference',
 ])
 
@@ -109,6 +110,24 @@ const RULES = {
       status: { type: 'enum', values: ['draft', 'active', 'blocked', 'completed', 'archived'] },
       items: { type: 'planItems' },
       sessionIds: { type: 'idArray' },
+      artifactIds: { type: 'idArray' },
+      knowledgeReferenceIds: { type: 'idArray' },
+      updatedAt: { type: 'timestamp' },
+    },
+  },
+  artifact: {
+    required: ['kind', 'schemaVersion', 'id', 'title', 'artifactType', 'visibility', 'ref'],
+    fields: {
+      kind: { type: 'const', value: 'artifact' },
+      schemaVersion: { type: 'schemaVersion' },
+      id: { type: 'id' },
+      title: { type: 'label' },
+      artifactType: { type: 'enum', values: ['markdown', 'plan-export', 'index', 'attachment', 'unknown'] },
+      visibility: { type: 'enum', values: ['public', 'private', 'unknown'] },
+      ref: { type: 'ref' },
+      contentHash: { type: 'contentHash' },
+      updatedAt: { type: 'timestamp' },
+      planIds: { type: 'idArray' },
       knowledgeReferenceIds: { type: 'idArray' },
     },
   },
@@ -123,9 +142,24 @@ const RULES = {
       visibility: { type: 'enum', values: ['public', 'private', 'unknown'] },
       ref: { type: 'ref' },
       contentHash: { type: 'contentHash' },
+      updatedAt: { type: 'timestamp' },
+      planIds: { type: 'idArray' },
+      artifactIds: { type: 'idArray' },
     },
   },
 }
+
+const REFERENCE_ONLY_FORBIDDEN_KEYS = new Set([
+  'content',
+  'body',
+  'fullText',
+  'markdown',
+  'markdownContent',
+  'messages',
+  'rawChat',
+  'rawContent',
+  'transcript',
+])
 
 export class ContractValidationError extends Error {
   constructor(errors) {
@@ -193,6 +227,7 @@ function inspectPublicText(value, path, seen, errors) {
     value.forEach((item, index) => inspectPublicText(item, `${path}[${index}]`, seen, errors))
   } else if (isPlainObject(value)) {
     for (const [key, item] of Object.entries(value)) {
+      if (REFERENCE_ONLY_FORBIDDEN_KEYS.has(key)) errors.push(`${path}.${key} is not allowed across the reference-only boundary`)
       inspectPublicText(item, `${path}.${key}`, seen, errors)
     }
   }

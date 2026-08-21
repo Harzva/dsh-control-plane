@@ -12,6 +12,8 @@ function PlanPanel({ load }) {
           React.createElement("strong", { style: styles.strong }, plan.title || plan.planId),
           React.createElement("span", { style: styles.secondary }, `${plan.status} · ${plan.progress}%`)),
         React.createElement("div", { style: { ...styles.secondary, marginTop: "4px" } }, plan.planId),
+        React.createElement("div", { style: { ...styles.secondary, marginTop: "4px" } },
+          `${plan.artifactIds?.length ?? 0} artifact(s) · ${plan.knowledgeReferenceIds?.length ?? 0} knowledge reference(s)`),
         React.createElement("div", {
           role: "progressbar",
           "aria-valuemin": 0,

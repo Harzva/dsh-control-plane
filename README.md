@@ -6,14 +6,16 @@ knowledge references.
 
 ## Status
 
-The repository has completed Stage 3 locally: public contracts, an allowlisted
-Runtime Manager MVP, and one installable DSH Bundle with Host Typert and Web
-Client panels. GitHub publication, Release creation, and `awesome-dsh-plugin`
-submission remain explicitly unauthorized and are not claimed here.
+The repository has completed Stage 4 locally: public contracts, an allowlisted
+Runtime Manager MVP, one installable DSH Bundle, and a reference-only bridge for
+Plans, Artifacts, and Knowledge References. GitHub publication, Release
+creation, and `awesome-dsh-plugin` submission remain explicitly unauthorized
+and are not claimed here.
 
-The Web panels are read-only projections in this stage. Runtime start/stop and
-health behavior remains in the source Runtime Manager API; a durable plan and
-knowledge bridge is planned for Stage 4.
+The Web panels are read-only projections. Runtime start/stop and health behavior
+remains in the source Runtime Manager API. The Stage 4 bridge resolves only
+bounded metadata and opaque references; it does not read or upload document
+content.
 
 ## Why this exists
 
@@ -33,8 +35,8 @@ versioned DSH Bundle that can present the control plane inside DSH.
 - Start, stop, and health-check runtimes through allowlisted adapters.
 - Connect Sessions to plans, artifacts, and knowledge references.
 - Provide an additive DSH Host/Client integration panel.
-- Show bounded Runtime Catalog, Session Board, and Plan Panel projections in
-  DSH Web.
+- Show bounded Runtime Catalog, Session Board, Plan Panel, Artifact Board, and
+  Knowledge Reference projections in DSH Web.
 - Add replaceable scenario adapters, including an interview-learning example.
 - Validate releases in an isolated DSH Profile before public publication.
 
@@ -57,6 +59,7 @@ examples use placeholders and synthetic identifiers.
 - [Stage 1 foundation contract](docs/roadmap/stage-1-foundation-contract.md)
 - [Stage 2 Runtime Manager](docs/roadmap/stage-2-runtime-manager.md)
 - [Stage 3 DSH Bundle and Client panels](docs/roadmap/stage-3-dsh-plugin.md)
+- [Stage 4 Plan / Knowledge Bridge](docs/roadmap/stage-4-plan-knowledge-bridge.md)
 - [Long-term roadmap](docs/dsh-control-plane-roadmap.md)
 
 ## DSH integration direction
@@ -69,8 +72,9 @@ The Web contribution uses additive Settings Slots and local failure boundaries.
 
 ## Development status
 
-The Stage 1 contracts and Stage 2 Runtime Manager remain usable as source
-modules. Stage 3 adds the public Bundle distribution. Build and inspect it with:
+The Stage 1 contracts, Stage 2 Runtime Manager, and Stage 4 reference bridge
+remain usable as source modules. Stage 3 and Stage 4 are included in the public
+Bundle. Build and inspect it with:
 
 ```sh
 npm run build:dsh

@@ -13,7 +13,10 @@
         "provider": { "enum": ["manual", "file", "repository", "url", "plugin"] },
         "visibility": { "enum": ["public", "private", "unknown"] },
         "ref": { "$ref": "./common.schema.json#/$defs/opaqueReference" },
-        "contentHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+        "contentHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "updatedAt": { "$ref": "./common.schema.json#/$defs/timestamp" },
+        "planIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "artifactIds": { "$ref": "./common.schema.json#/$defs/idArray" }
       },
       "additionalProperties": true
     }

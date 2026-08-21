@@ -14,6 +14,7 @@
   },
   "exports": {
     ".": "./lib/index.js",
+    "./bridge": "./lib/bridge.js",
     "./client": "./lib/client.js",
     "./typert": "./lib/typert.host.js",
     "./package.json": "./package.json"
@@ -48,6 +49,7 @@
   },
   "files": [
     "cordis.patch.yml",
+    "lib/bridge.js",
     "packages/host/lib",
     "lib",
     "README.md",

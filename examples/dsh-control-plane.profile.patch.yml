@@ -24,3 +24,29 @@
         title: Stage 3 bundle validation
         status: active
         progress: 75
+        artifactIds:
+          - artifact.fixture.stage-three-notes
+        knowledgeReferenceIds:
+          - knowledge.fixture.stage-three-guide
+    artifacts:
+      - artifactId: artifact.fixture.stage-three-notes
+        title: Stage 3 validation notes
+        artifactType: markdown
+        visibility: public
+        ref: fixture://artifacts/stage-three-notes
+        contentHash: sha256:1111111111111111111111111111111111111111111111111111111111111111
+        planIds:
+          - plan.fixture.stage-three
+        knowledgeReferenceIds:
+          - knowledge.fixture.stage-three-guide
+    knowledgeReferences:
+      - referenceId: knowledge.fixture.stage-three-guide
+        title: Public DSH bundle guide
+        provider: repository
+        visibility: public
+        ref: fixture://knowledge/stage-three-guide
+        contentHash: sha256:2222222222222222222222222222222222222222222222222222222222222222
+        planIds:
+          - plan.fixture.stage-three
+        artifactIds:
+          - artifact.fixture.stage-three-notes

@@ -2,9 +2,10 @@
 
 ## Current stage
 
-The project is in Stage 0. Documentation and public-boundary improvements are
-welcome. Runtime lifecycle code and DSH UI integration must wait for the
-corresponding roadmap stage and its acceptance criteria.
+The project has completed Stage 4 locally. Contributions must target the next
+unique stage in `docs/dsh-control-plane-roadmap.md` and include its acceptance
+criteria; do not silently expand the scope into scenario adapters or release
+work.
 
 ## Before changing files
 
@@ -45,4 +46,3 @@ Pull requests should state:
 
 Do not publish or submit to `awesome-dsh-plugin` from a development change.
 Those actions require the separate release stage and explicit authorization.
-

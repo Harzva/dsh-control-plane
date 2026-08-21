@@ -1,0 +1,13 @@
+{
+  "kind": "artifact",
+  "schemaVersion": "1.0",
+  "id": "artifact.fixture.notes",
+  "title": "Public fixture notes",
+  "artifactType": "markdown",
+  "visibility": "public",
+  "ref": "fixture://artifacts/notes",
+  "contentHash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "updatedAt": "2026-08-20T00:00:00Z",
+  "planIds": ["plan.fixture.interview"],
+  "knowledgeReferenceIds": ["knowledge.fixture.guide"]
+}

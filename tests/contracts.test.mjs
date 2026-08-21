@@ -24,6 +24,7 @@ const fixtureKinds = [
   ['preset.fixture.json', 'preset'],
   ['session.fixture.json', 'session'],
   ['plan.fixture.json', 'plan'],
+  ['artifact.fixture.json', 'artifact'],
   ['knowledge-reference.fixture.json', 'knowledge-reference'],
 ]
 
@@ -31,9 +32,9 @@ async function readFixture(fileName) {
   return JSON.parse(await readFile(join(fixtureDirectory, fileName), 'utf8'))
 }
 
-test('publishes the six runtime-neutral contract kinds', () => {
+test('publishes the seven runtime-neutral contract kinds', () => {
   assert.deepEqual(listContractKinds(), CONTRACT_KINDS)
-  assert.deepEqual(CONTRACT_KINDS, ['runtime', 'profile', 'preset', 'session', 'plan', 'knowledge-reference'])
+  assert.deepEqual(CONTRACT_KINDS, ['runtime', 'profile', 'preset', 'session', 'plan', 'artifact', 'knowledge-reference'])
 })
 
 for (const [fileName, kind] of fixtureKinds) {
@@ -65,6 +66,7 @@ test('synthetic fixture links resolve without loading private content', async ()
   const preset = fixtures.get('preset')
   const session = fixtures.get('session')
   const plan = fixtures.get('plan')
+  const artifact = fixtures.get('artifact')
   const knowledge = fixtures.get('knowledge-reference')
   assert.ok(runtime.profileIds.includes(profile.id))
   assert.equal(profile.runtimeId, runtime.id)
@@ -76,7 +78,12 @@ test('synthetic fixture links resolve without loading private content', async ()
   assert.ok(session.planIds.includes(plan.id))
   assert.ok(session.knowledgeReferenceIds.includes(knowledge.id))
   assert.ok(plan.sessionIds.includes(session.id))
+  assert.ok(plan.artifactIds.includes(artifact.id))
   assert.ok(plan.knowledgeReferenceIds.includes(knowledge.id))
+  assert.ok(artifact.planIds.includes(plan.id))
+  assert.ok(artifact.knowledgeReferenceIds.includes(knowledge.id))
+  assert.ok(knowledge.planIds.includes(plan.id))
+  assert.ok(knowledge.artifactIds.includes(artifact.id))
   assert.equal(knowledge.visibility, 'public')
   for (const fixture of fixtures.values()) {
     assert.equal(Object.hasOwn(fixture, 'content'), false)
@@ -116,6 +123,12 @@ test('rejects private paths and credential-shaped values at the contract boundar
   assert.throws(() => assertValidContract({ ...fixture, label: credentialLike }, 'runtime'), ContractValidationError)
 })
 
+test('rejects raw content fields across the reference-only contract boundary', async () => {
+  const fixture = await readFixture('knowledge-reference.fixture.json')
+  assert.throws(() => assertValidContract({ ...fixture, content: 'private markdown body' }, 'knowledge-reference'), ContractValidationError)
+  assert.throws(() => assertValidContract({ ...fixture, transcript: [] }, 'knowledge-reference'), ContractValidationError)
+})
+
 test('rejects malformed serialized JSON without exposing values in the error', () => {
   assert.throws(() => parseContract('{', 'runtime'), (error) => {
     assert.ok(error instanceof ContractValidationError)
@@ -127,6 +140,7 @@ test('rejects malformed serialized JSON without exposing values in the error', (
 test('each public JSON schema is parseable and names its contract kind', async () => {
   const files = (await readdir(schemaDirectory)).filter((file) => file.endsWith('.schema.json'))
   assert.deepEqual(files.sort(), [
+    'artifact.schema.json',
     'common.schema.json',
     'knowledge-reference.schema.json',
     'plan.schema.json',

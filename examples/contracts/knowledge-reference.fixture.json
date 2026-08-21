@@ -6,5 +6,8 @@
   "provider": "repository",
   "visibility": "public",
   "ref": "fixture://knowledge/guide",
-  "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "updatedAt": "2026-08-20T00:00:00Z",
+  "planIds": ["plan.fixture.interview"],
+  "artifactIds": ["artifact.fixture.notes"]
 }

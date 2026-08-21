@@ -7,7 +7,7 @@ Control Plane Core
   ├─ Runtime Registry
   ├─ Profile / Preset Registry
   ├─ Session Bridge
-  ├─ Plan / Knowledge References
+  ├─ Plan / Artifact / Knowledge Reference Bridge
   └─ Health and lifecycle state
           │
 Runtime Adapter Layer
@@ -82,6 +82,20 @@ required sibling packages at install time.
 This is a version-qualified observation, not a promise that all future DSH
 versions accept the same fields. A future compatibility update must re-check
 the installed package contracts and extend the supported version matrix.
+
+## Reference bridge
+
+The Stage 4 bridge is a metadata graph, not a content transport. Plans,
+Artifacts, and Knowledge References link through bounded identifiers and opaque
+references. A reference-only Provider can list and describe those records, but
+has no synchronization or upload operation. Markdown is treated as the
+preferred source format for future adapters; this repository does not read the
+Markdown body.
+
+The DSH Host turns the graph into three read-only projections: Plan Panel,
+Artifact Board, and Knowledge Reference Catalog. Each Client contribution is
+an additive Settings Slot with its own effect, disposer, error boundary, and
+recovery behavior.
 
 ## Cross-boundary data
 

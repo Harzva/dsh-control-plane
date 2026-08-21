@@ -5,6 +5,20 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
+const core = await build({
+  entryPoints: [join(root, "src/bridge/index.mjs")],
+  bundle: true,
+  platform: "node",
+  format: "esm",
+  target: "node22",
+  write: false,
+  sourcemap: false,
+  legalComments: "none",
+});
+await mkdir(join(root, "lib"), { recursive: true });
+await writeFile(join(root, "lib/bridge.js"), `${core.outputFiles[0].text.trimEnd()}\n`, "utf8");
+console.log("built lib/bridge.js");
+
 const bundles = [
   {
     id: "dsh-control-plane",

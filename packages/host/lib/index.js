@@ -1,5 +1,6 @@
 import { TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
 import { z } from "zod";
+import { createReferenceSnapshot } from "../../../lib/bridge.js";
 
 const runtimeSchema = z.object({
   runtimeId: z.string().min(1).max(120),
@@ -21,13 +22,92 @@ const planSchema = z.object({
   title: z.string().max(160),
   status: z.enum(["planned", "active", "blocked", "complete"]),
   progress: z.number().int().min(0).max(100),
+  artifactIds: z.array(z.string().min(1).max(120)).max(64).default([]),
+  knowledgeReferenceIds: z.array(z.string().min(1).max(120)).max(64).default([]),
+  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/).optional(),
+}).readonly();
+
+const opaqueReference = z.string().regex(/^(?:fixture|local-config|opaque):\/\/[a-z0-9][a-z0-9._\/-]*$/).max(240);
+const idArray = z.array(z.string().min(1).max(120)).max(64).default([]);
+const artifactSchema = z.object({
+  artifactId: z.string().min(1).max(120),
+  title: z.string().max(160),
+  artifactType: z.enum(["markdown", "plan-export", "index", "attachment", "unknown"]),
+  visibility: z.enum(["public", "private", "unknown"]),
+  ref: opaqueReference,
+  contentHash: z.string().regex(/^sha256:[a-f0-9]{64}$/).optional(),
+  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/).optional(),
+  planIds: idArray,
+  knowledgeReferenceIds: idArray,
+}).readonly();
+const knowledgeReferenceSchema = z.object({
+  referenceId: z.string().min(1).max(120),
+  title: z.string().max(160),
+  provider: z.enum(["manual", "file", "repository", "url", "plugin"]),
+  visibility: z.enum(["public", "private", "unknown"]),
+  ref: opaqueReference,
+  contentHash: z.string().regex(/^sha256:[a-f0-9]{64}$/).optional(),
+  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/).optional(),
+  planIds: idArray,
+  artifactIds: idArray,
 }).readonly();
 
 const configSchema = z.object({
   runtimes: z.array(runtimeSchema).max(64).default([]),
   sessions: z.array(sessionSchema).max(256).default([]),
   plans: z.array(planSchema).max(256).default([]),
+  artifacts: z.array(artifactSchema).max(256).default([]),
+  knowledgeReferences: z.array(knowledgeReferenceSchema).max(256).default([]),
 }).default({});
+
+const PLAN_STATUS = {
+  planned: "draft",
+  active: "active",
+  blocked: "blocked",
+  complete: "completed",
+};
+
+function toBridgeSnapshot(config) {
+  return createReferenceSnapshot({
+    plans: config.plans.map((plan) => ({
+      kind: "plan",
+      schemaVersion: "1.0",
+      id: plan.planId,
+      title: plan.title,
+      status: PLAN_STATUS[plan.status],
+      items: [],
+      artifactIds: plan.artifactIds,
+      knowledgeReferenceIds: plan.knowledgeReferenceIds,
+      ...(plan.updatedAt === undefined ? {} : { updatedAt: plan.updatedAt }),
+    })),
+    artifacts: config.artifacts.map((artifact) => ({
+      kind: "artifact",
+      schemaVersion: "1.0",
+      id: artifact.artifactId,
+      title: artifact.title,
+      artifactType: artifact.artifactType,
+      visibility: artifact.visibility,
+      ref: artifact.ref,
+      ...(artifact.contentHash === undefined ? {} : { contentHash: artifact.contentHash }),
+      ...(artifact.updatedAt === undefined ? {} : { updatedAt: artifact.updatedAt }),
+      planIds: artifact.planIds,
+      knowledgeReferenceIds: artifact.knowledgeReferenceIds,
+    })),
+    knowledgeReferences: config.knowledgeReferences.map((reference) => ({
+      kind: "knowledge-reference",
+      schemaVersion: "1.0",
+      id: reference.referenceId,
+      title: reference.title,
+      provider: reference.provider,
+      visibility: reference.visibility,
+      ref: reference.ref,
+      ...(reference.contentHash === undefined ? {} : { contentHash: reference.contentHash }),
+      ...(reference.updatedAt === undefined ? {} : { updatedAt: reference.updatedAt }),
+      planIds: reference.planIds,
+      artifactIds: reference.artifactIds,
+    })),
+  });
+}
 
 function detached(value) {
   return structuredClone(value);
@@ -44,6 +124,7 @@ export class ControlPlaneGateway extends TypertRemoteService {
   constructor(ctx, config = {}) {
     super(ctx, "controlPlane");
     this.snapshot = configSchema.parse(config);
+    this.referenceSnapshot = toBridgeSnapshot(this.snapshot);
   }
 
   runtimeCatalog() {
@@ -55,7 +136,46 @@ export class ControlPlaneGateway extends TypertRemoteService {
   }
 
   planPanel() {
-    return { plans: detached(this.snapshot.plans) };
+    const links = new Map(this.referenceSnapshot.plans.map((plan) => [plan.id, plan]));
+    return {
+      plans: detached(this.snapshot.plans.map((plan) => ({
+        ...plan,
+        artifactIds: links.get(plan.planId)?.artifactIds ?? [],
+        knowledgeReferenceIds: links.get(plan.planId)?.knowledgeReferenceIds ?? [],
+      }))),
+    };
+  }
+
+  artifactBoard() {
+    return {
+      artifacts: detached(this.referenceSnapshot.artifacts.map((artifact) => ({
+        artifactId: artifact.id,
+        title: artifact.title,
+        artifactType: artifact.artifactType,
+        visibility: artifact.visibility,
+        ref: artifact.ref,
+        ...(artifact.contentHash === undefined ? {} : { contentHash: artifact.contentHash }),
+        ...(artifact.updatedAt === undefined ? {} : { updatedAt: artifact.updatedAt }),
+        planIds: artifact.planIds,
+        knowledgeReferenceIds: artifact.knowledgeReferenceIds,
+      }))),
+    };
+  }
+
+  knowledgeReferenceCatalog() {
+    return {
+      references: detached(this.referenceSnapshot.knowledgeReferences.map((reference) => ({
+        referenceId: reference.id,
+        title: reference.title,
+        provider: reference.provider,
+        visibility: reference.visibility,
+        ref: reference.ref,
+        ...(reference.contentHash === undefined ? {} : { contentHash: reference.contentHash }),
+        ...(reference.updatedAt === undefined ? {} : { updatedAt: reference.updatedAt }),
+        planIds: reference.planIds,
+        artifactIds: reference.artifactIds,
+      }))),
+    };
   }
 }
 

@@ -109,10 +109,14 @@ Release 成功后，满足仓库年龄和提交数门槛，再提交插件 YAML 
 
 ## 当前状态
 
-阶段 0、阶段 1、阶段 2 和阶段 3 已完成并有本地提交和 DeepSeek Pro 审核记录。当前唯一执行阶段
-是阶段 4；阶段 1 的实现规范位于
+阶段 0、阶段 1、阶段 2、阶段 3 和阶段 4 已完成并有本地提交和 DeepSeek Pro 审核记录。当前唯一执行阶段
+是阶段 5；阶段 1 的实现规范位于
 [`docs/roadmap/stage-1-foundation-contract.md`](roadmap/stage-1-foundation-contract.md)。
 阶段 2 的实现规范位于
 [`docs/roadmap/stage-2-runtime-manager.md`](roadmap/stage-2-runtime-manager.md)。
 阶段 3 的实现规范位于
-[`docs/roadmap/stage-3-dsh-plugin.md`](roadmap/stage-3-dsh-plugin.md)。阶段 4 及之后仍为计划；阶段 4 的实现必须另建隔离设计和审核包，先锁定持久化、知识引用和隐私边界，再开始接入。
+[`docs/roadmap/stage-3-dsh-plugin.md`](roadmap/stage-3-dsh-plugin.md)。阶段 4
+的实现规范位于
+[`docs/roadmap/stage-4-plan-knowledge-bridge.md`](roadmap/stage-4-plan-knowledge-bridge.md)。
+阶段 5 及之后仍为计划；阶段 5 的实现必须另建隔离设计和审核包，先锁定
+场景适配器契约和来源许可边界，再开始接入。

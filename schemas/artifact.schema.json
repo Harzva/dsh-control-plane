@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harzva/dsh-control-plane/blob/main/schemas/artifact.schema.json",
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["kind", "schemaVersion", "id", "title", "artifactType", "visibility", "ref"],
+      "properties": {
+        "kind": { "const": "artifact" },
+        "schemaVersion": { "$ref": "./common.schema.json#/$defs/schemaVersion" },
+        "id": { "$ref": "./common.schema.json#/$defs/id" },
+        "title": { "$ref": "./common.schema.json#/$defs/label" },
+        "artifactType": { "enum": ["markdown", "plan-export", "index", "attachment", "unknown"] },
+        "visibility": { "enum": ["public", "private", "unknown"] },
+        "ref": { "$ref": "./common.schema.json#/$defs/opaqueReference" },
+        "contentHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "updatedAt": { "$ref": "./common.schema.json#/$defs/timestamp" },
+        "planIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "knowledgeReferenceIds": { "$ref": "./common.schema.json#/$defs/idArray" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$ref": "#/$defs/artifact"
+}

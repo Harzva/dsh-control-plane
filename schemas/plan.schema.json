@@ -24,7 +24,9 @@
         "status": { "enum": ["draft", "active", "blocked", "completed", "archived"] },
         "items": { "type": "array", "maxItems": 128, "items": { "$ref": "#/$defs/planItem" } },
         "sessionIds": { "$ref": "./common.schema.json#/$defs/idArray" },
-        "knowledgeReferenceIds": { "$ref": "./common.schema.json#/$defs/idArray" }
+        "artifactIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "knowledgeReferenceIds": { "$ref": "./common.schema.json#/$defs/idArray" },
+        "updatedAt": { "$ref": "./common.schema.json#/$defs/timestamp" }
       },
       "additionalProperties": true
     }

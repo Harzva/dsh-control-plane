@@ -18,5 +18,6 @@
     }
   ],
   "sessionIds": ["session.fixture.demo"],
+  "artifactIds": ["artifact.fixture.notes"],
   "knowledgeReferenceIds": ["knowledge.fixture.guide"]
 }

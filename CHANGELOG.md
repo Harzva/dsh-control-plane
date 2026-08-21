@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added the Stage 4 reference-only bridge for Plans, Artifacts, and Knowledge
+  References, including bounded links, opaque refs, and metadata-only Provider
+  operations.
+- Added DSH Artifact Board and Knowledge Reference panels with matching strict
+  Host/Remote contracts and isolated Profile verification.
 - Added the Stage 3 installable DSH Bundle with a strict Host Typert manifest,
   bounded Remote projections, and Runtime Catalog, Session Board, and Plan
   Panel Web contributions.
